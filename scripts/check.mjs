@@ -1,163 +1,53 @@
-import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { formatPage, pages, redirects } from './build-portfolio.mjs';
+import { copy, languages, sections } from './portfolio-content.mjs';
 
-const read = (path) => fs.readFileSync(path, 'utf8');
-const fail = (message) => {
-  console.error('FAIL:', message);
-  process.exitCode = 1;
-};
-const ok = (message) => console.log('OK:', message);
+const requiredSections = [
+  'commercial',
+  'clients',
+  'open-source',
+  'ai-tools',
+  'enterprise',
+  'research',
+];
 
-const index = read('index.html');
-const app = read('js/app.js');
-const css = read('css/style.css');
-const product = read('js/product-data.js');
-const navigation = read('js/navigation.js');
-const consent = read('js/consent.js');
-const analytics = read('js/analytics.js');
-const privacy = read('privacy.html');
-const workflow = read('.github/workflows/format.yml');
+assert.deepEqual(languages, ['en', 'lv', 'ru']);
+assert.deepEqual(
+  sections.map(({ id }) => id),
+  requiredSections,
+);
+assert.equal(redirects.size, 12);
 
-for (const path of [
-  'privacy.html',
-  'hardware.html',
-  'watch.html',
-  'ecosystem.html',
-  'js/consent.js',
-  'js/analytics.js',
-  'js/navigation.js',
-  'js/product-data.js',
-  'js/app.js',
-  'docs/analytics-events.md',
-]) {
-  if (!fs.existsSync(path)) fail('missing ' + path);
+function checkTranslations(values, label) {
+  assert.equal(values.length, languages.length, label);
+  assert(
+    values.every((value) => typeof value === 'string' && value.trim()),
+    label,
+  );
 }
 
-for (const page of [
-  'index.html',
-  'privacy.html',
-  'hardware.html',
-  'watch.html',
-  'ecosystem.html',
-]) {
-  const pageContent = read(page);
-  for (const retired of ['widget-merge.js', 'audience-expansion.js', 'spec-consistency.js']) {
-    if (pageContent.includes(retired))
-      fail('retired script ' + retired + ' is still loaded by ' + page);
+for (const [key, values] of Object.entries(copy)) {
+  if (key !== 'status') checkTranslations(values, key);
+}
+for (const [key, values] of Object.entries(copy.status)) checkTranslations(values, key);
+
+for (const section of sections) {
+  checkTranslations(section.title, section.id);
+  assert(section.projects.length, section.id);
+  for (const project of section.projects) {
+    assert(project.name.trim() && project.stack.trim(), section.id);
+    assert(Object.hasOwn(copy.status, project.status), project.name);
+    checkTranslations(project.description, project.name + ' description');
+    checkTranslations(project.problem, project.name + ' problem');
+    if (project.image) assert(existsSync('portfolio/assets/' + project.image), project.image);
+    if (Array.isArray(project.demo)) checkTranslations(project.demo, project.name + ' demo');
   }
 }
 
-if (!index.includes('id="audiences"')) fail('audience content is not semantic HTML');
-if (!index.includes('class="future-concept"')) fail('future concept is not semantic HTML');
-if (!index.includes('js/navigation.js')) fail('navigation script is not loaded');
-if (!index.includes('js/product-data.js')) fail('product data is not loaded');
-if (!css.includes('.menu-toggle')) fail('mobile navigation styles missing');
-for (const page of [
-  'index.html',
-  'privacy.html',
-  'hardware.html',
-  'watch.html',
-  'ecosystem.html',
-]) {
-  const pageContent = read(page);
-  for (const retired of ['ton-feedback-refine.css', 'visual-polish.css']) {
-    if (pageContent.includes(retired))
-      fail('retired CSS layer ' + retired + ' is still loaded by ' + page);
-  }
+for (const [file, content] of pages) {
+  assert.equal(readFileSync(file, 'utf8'), await formatPage(file, content), 'Regenerate ' + file);
 }
-if (!index.includes('aria-controls="site-navigation"')) fail('semantic navigation toggle missing');
-if (!navigation.includes('navigation.inert')) fail('closed mobile navigation is not inert');
-if (!navigation.includes("event.key === 'Escape'"))
-  fail('mobile navigation Escape handling missing');
-if (!consent.includes('CONSENT_VERSION = 3')) fail('current consent version missing');
-if (!consent.includes('CONSENT_MAX_AGE_MS')) fail('consent expiry missing');
-if (!analytics.includes('EVENT_SCHEMA_VERSION = 1')) fail('analytics schema version missing');
-if (!analytics.includes('window.AZ_PRIVACY?.analyticsAllowed()'))
-  fail('analytics consent gate missing');
-if (!analytics.includes('scenario_complete')) fail('analytics scenario events missing');
-if (!app.includes('window.AZ_ANALYTICS?.track')) fail('phone demo analytics integration missing');
-if (!privacy.includes('fixed list of permitted values')) fail('analytics disclosure missing');
-for (const page of [
-  'index.html',
-  'privacy.html',
-  'hardware.html',
-  'watch.html',
-  'ecosystem.html',
-]) {
-  if (!read(page).includes('js/analytics.js')) fail('analytics module missing from ' + page);
-}
-if (!privacy.includes('mailto:azcare.project@gmail.com')) fail('privacy contact missing');
-if (!read('watch.html').includes('$250–600')) fail('watch concept price range missing');
-if (!read('hardware.html').includes('$500–900')) fail('phone concept price range missing');
-if (read('hardware.html').includes('$496')) fail('stale single phone price remains');
-if (!read('ecosystem.html').includes('A-Z Care Center')) fail('Care Center concept missing');
-if (!read('ecosystem.html').includes('At 20% battery'))
-  fail('20% Battery Guardian threshold missing');
-if (
-  !read('watch.html').includes('External · CGM') ||
-  !read('watch.html').includes('Built in · ECG')
-)
-  fail('Watch sensor architecture incomplete');
-if (
-  !index.includes('data-watch-direction="-1"') ||
-  !index.includes('data-watch-direction="1"') ||
-  !app.includes("action: 'ecg'") ||
-  !app.includes("action: 'fall'")
-)
-  fail('interactive Watch carousel or health/safety controls missing');
-if (!app.includes("'battery'") || !app.includes("'connectivity'"))
-  fail('phone Battery Guardian or connectivity screen missing');
-if (!analytics.includes('watch_demo_action')) fail('Watch analytics schema missing');
-if (!workflow.includes('run: npm test')) fail('CI does not run formatting and static checks');
-if (!workflow.includes('run: npm run test:e2e')) fail('CI does not run browser tests');
-if (!fs.existsSync('playwright.config.js') || !fs.existsSync('tests/e2e/site.spec.js')) {
-  fail('Playwright E2E suite missing');
-}
-if (app.includes('Wi-Fi 7') || app.includes('wireless charging') || app.includes('2400 × 1080'))
-  fail('stale target specs remain in app.js');
-if (!app.includes('window.AZ_PRODUCT?.specs')) fail('app does not use shared product specs');
-if (!product.includes('Wi-Fi 6E') || !product.includes('65W USB-C PD/PPS'))
-  fail('canonical product specs incomplete');
-
-for (const path of [
-  'index.html',
-  'privacy.html',
-  'hardware.html',
-  'watch.html',
-  'ecosystem.html',
-  'js/app.js',
-  'js/navigation.js',
-  'js/consent.js',
-  'js/analytics.js',
-]) {
-  if (read(path).includes('MutationObserver')) fail('MutationObserver found in ' + path);
-}
-
-if (!process.exitCode) ok('static regression checks passed');
-
-if (!index.includes('data-demo-open="carecenter"') || !app.includes('CURRENT SOS ROUTE'))
-  fail('integrated scenario launchpad or connectivity route missing');
-if (!app.includes('20%') || !app.includes('19% · Safety mode'))
-  fail('interactive Battery Guardian threshold missing');
-if (!app.includes('CGM · EXTERNAL') || !app.includes('BP · EXTERNAL'))
-  fail('external health sensor disclosure missing');
-if (!app.includes('Block sender') || !app.includes('Open official site safely'))
-  fail('anti-scam safe actions missing');
-if (!app.includes('Last data sent') || !app.includes('SOS location'))
-  fail('interactive privacy controls missing');
-if (!app.includes('carecenter: careCenter')) fail('Care Center demo missing');
-
-if (!app.includes('Watch SOS received') || !app.includes('data-sos-confirm'))
-  fail('linked Watch-to-phone SOS flow missing');
-if (
-  !css.includes('Device frame + linked Watch SOS refinement') ||
-  !css.includes('.showcase-phone-demo .phone::before')
-)
-  fail('refined phone hardware frame missing');
-
-if (
-  !index.includes('class="watch-status"') ||
-  !css.includes('AMOLED treatment for A-Z Phone and Watch')
-)
-  fail('AMOLED/status treatment missing');
-if (!app.includes('metric-transition') || !css.includes('@keyframes watch-metric-in'))
-  fail('Watch metric transition missing');
+assert(existsSync('portfolio/assets/theme.js'));
+assert(existsSync('portfolio/assets/portfolio.css'));
+console.log('OK: 3 locales, 6 categories, 12 redirect documents, generated HTML and local assets');
