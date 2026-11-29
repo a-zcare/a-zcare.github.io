@@ -100,7 +100,10 @@ test('internal links and anchors resolve', async ({ page, request }) => {
       } else if (href.startsWith('https:')) {
         expect(publicDemos.has(href), href).toBe(true);
       } else {
-        const response = await request.get(href);
+        // Project Pages are deployed from separate repositories.
+        const isProjectDemo =
+          href.startsWith('/az-care-demo/') || href.startsWith('/az-platform-demo/');
+        const response = await request.get(isProjectDemo ? origin + href : href);
         expect(response.ok(), href).toBe(true);
       }
     }
