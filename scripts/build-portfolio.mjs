@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { format, resolveConfig } from 'prettier';
-import { copy, languages, sections } from './portfolio-content.mjs';
+import { copy, languages, projects, title, tools } from './portfolio-content.mjs';
 
 const demoHome = 'https://a-zcare.github.io/az-care-demo/';
 const portfolioPath = '/portfolio/';
@@ -37,36 +37,30 @@ const escape = (value) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 
-const languagePath = (language) =>
-  language === 'en' ? '/' : `${portfolioPath}${language}/`;
+const languagePath = (language) => (language === 'en' ? '/' : `${portfolioPath}${language}/`);
 
-function card(project, index) {
+function projectCard(project, index, position) {
   const label = (key) => escape(copy[key][index]);
   const name = escape(project.name);
+  const image = Array.isArray(project.image) ? project.image[index] : project.image;
   const demo = Array.isArray(project.demo) ? project.demo[index] : project.demo;
+
   return `<article class="project">
-    <header>
-      <p class="status">${escape(copy.status[project.status][index])}</p>
-      <h3>${name}</h3>
+    <img class="project-image" src="${assetsPath}${escape(image)}"
+      width="1200" height="682"${position > 1 ? ' loading="lazy"' : ''}
+      alt="${label('screenshot')} · ${name}" />
+    <div class="project-body">
+      <h2>${name}</h2>
       <p>${escape(project.description[index])}</p>
-    </header>
-    ${
-      project.image
-        ? `<figure>
-      <a href="${assetsPath}${project.image}">
-        <img src="${assetsPath}${project.image}" width="880" height="500" loading="lazy" alt="${label('screenshot')} · ${name}" />
-      </a>
-    </figure>`
-        : ''
-    }
-    <details>
-      <summary>${label('details')}</summary>
-      <dl>
-        <dt>${label('problem')}</dt><dd>${escape(project.problem[index])}</dd>
-        <dt>${label('stack')}</dt><dd>${escape(project.stack)}</dd>
-      </dl>
-    </details>
-    <p class="demo">${demo ? `<a href="${escape(demo)}" aria-label="${label('demo')} · ${name}">${label('demo')} <span aria-hidden="true">↗</span></a>` : label('noDemo')}</p>
+      <a class="demo" href="${escape(demo)}" aria-label="${label('demo')} · ${name}">${label('demo')}</a>
+    </div>
+  </article>`;
+}
+
+function toolCard(tool, index) {
+  return `<article class="tool">
+    <h3>${escape(tool.name)}</h3>
+    <p>${escape(tool.description[index])}</p>
   </article>`;
 }
 
@@ -78,34 +72,37 @@ function portfolio(language, index) {
         `<a href="${languagePath(locale)}" lang="${locale}" hreflang="${locale}"${locale === language ? ' aria-current="page"' : ''}>${locale.toUpperCase()}</a>`,
     )
     .join('\n');
-  const sectionId = (id) => (language === 'en' && id === 'research' ? 'research-projects' : id);
-  const categories = sections
-    .map(({ id, title }) => `<a href="#${sectionId(id)}">${escape(title[index])}</a>`)
-    .join('\n');
-
   return `<!doctype html>
 <html lang="${language}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="${label('intro')}" />
-    <title>${label('title')} | A-Z</title>
+    <title>${title}</title>
     ${languages.map((locale) => `<link rel="alternate" hreflang="${locale}" href="https://a-zcare.github.io${languagePath(locale)}" />`).join('\n')}
     <link rel="canonical" href="https://a-zcare.github.io${languagePath(language)}" />
     <link rel="stylesheet" href="${assetsPath}portfolio.css" />
     <script src="${assetsPath}theme.js" defer></script>
-    ${language === 'en' ? `<script>
+    ${
+      language === 'en'
+        ? `<script>
       const legacyCareAnchors = ${JSON.stringify(legacyCareAnchors)};
       if (legacyCareAnchors.includes(location.hash.slice(1))) {
         location.replace('${demoHome}' + location.hash);
       }
-    </script>` : ''}
+    </script>`
+        : ''
+    }
   </head>
   <body>
     <a class="skip" href="#projects">${label('skip')}</a>
     <header class="top">
       <div class="wrap top-inner">
-        <a class="brand" href="${languagePath(language)}" aria-label="A-Z · ${label('title')}">A-Z</a>
+        <a class="brand" href="${languagePath(language)}" aria-label="${title}">A-Z</a>
+        <nav class="navigation" aria-label="${label('navigation')}">
+          <a href="#projects">${label('projects')}</a>
+          <a href="#tools">${label('tools')}</a>
+        </nav>
         <div class="preferences">
           <nav class="languages" aria-label="${label('languages')}">${translations}</nav>
           <label class="theme" hidden>
@@ -119,20 +116,18 @@ function portfolio(language, index) {
         </div>
       </div>
     </header>
-    <main id="projects" class="wrap">
+    <main class="wrap">
       <div class="intro">
-        <h1>${label('title')}</h1>
+        <h1>${title}</h1>
         <p>${label('intro')}</p>
       </div>
-      <nav class="categories" aria-label="${label('categories')}">${categories}</nav>
-      ${sections
-        .map(
-          ({ id, title, projects }) => `<section id="${sectionId(id)}" aria-labelledby="${id}-title">
-        <h2 id="${id}-title">${escape(title[index])}</h2>
-        <div class="grid">${projects.map((project) => card(project, index)).join('\n')}</div>
-      </section>`,
-        )
-        .join('\n')}
+      <section id="projects" class="project-grid" aria-label="${label('projects')}" tabindex="-1">
+        ${projects.map((project, position) => projectCard(project, index, position)).join('\n')}
+      </section>
+      <section id="tools" class="tools" aria-labelledby="tools-title">
+        <h2 id="tools-title">${label('tools')}</h2>
+        <div class="tool-grid">${tools.map((tool) => toolCard(tool, index)).join('\n')}</div>
+      </section>
     </main>
   </body>
 </html>
@@ -151,7 +146,7 @@ for (const route of ['ecosystem', 'hardware', 'watch', 'device-lab', 'privacy'])
 }
 for (const [file, target] of redirects) {
   const isPortfolio = target === '/';
-  const title = isPortfolio ? 'Project portfolio' : 'A-Z Care';
+  const pageTitle = isPortfolio ? title : 'A-Z Care';
   pages.set(
     file,
     `<!doctype html>
@@ -163,18 +158,18 @@ for (const [file, target] of redirects) {
     <script>
       if (location.hash) {
         const target = new URL(document.querySelector('link[rel="canonical"]').href);
-        target.hash = ${isPortfolio ? "location.hash === '#research' ? '#research-projects' : " : ''}location.hash;
+        target.hash = ${isPortfolio ? "location.hash === '#research' ? '#projects' : " : ''}location.hash;
         location.replace(target);
       }
     </script>
     <meta http-equiv="refresh" content="0; url=${target}" />
-    <title>${title}</title>
+    <title>${pageTitle}</title>
   </head>
   <body>
     <main>
-      <h1>${title}</h1>
-      <p><a href="${target}">Continue to ${title}</a></p>
-      ${isPortfolio ? '' : '<p><a href="/">Project portfolio</a></p>'}
+      <h1>${pageTitle}</h1>
+      <p><a href="${target}">Continue to ${pageTitle}</a></p>
+      ${isPortfolio ? '' : `<p><a href="/">${title}</a></p>`}
     </main>
   </body>
 </html>

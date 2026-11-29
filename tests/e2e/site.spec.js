@@ -9,9 +9,16 @@ const viewports = [
 ];
 
 const locales = [
-  { lang: 'en', path: '/', heading: 'Project portfolio' },
-  { lang: 'lv', path: '/portfolio/lv/', heading: 'Projektu portfolio' },
-  { lang: 'ru', path: '/portfolio/ru/', heading: 'Портфолио проектов' },
+  { lang: 'en', path: '/', demo: 'Open demo' },
+  { lang: 'lv', path: '/portfolio/lv/', demo: 'Atvērt demonstrāciju' },
+  { lang: 'ru', path: '/portfolio/ru/', demo: 'Открыть демо' },
+];
+
+const demosFor = (lang) => [
+  origin + '/az-care-demo/',
+  origin + '/az-platform-demo/',
+  origin + '/taxsolutions/' + lang + '/',
+  origin + '/FlowerParadise/',
 ];
 
 for (const viewport of viewports) {
@@ -20,7 +27,6 @@ for (const viewport of viewports) {
 
     test('loads without JavaScript errors, broken images or horizontal overflow', async ({
       page,
-      baseURL,
     }) => {
       const errors = [];
       page.on('pageerror', (error) => errors.push(error.message));
@@ -35,7 +41,7 @@ for (const viewport of viewports) {
 
       await page.goto(locales[0].path);
       await expect(page).toHaveURL(new URL('/', page.url()).href);
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(locales[0].heading);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('A-Z Ecosystem');
       await expect(page.locator('html')).toHaveCSS('color-scheme', 'light dark');
       const systemBackground = await page
         .locator('body')
@@ -45,9 +51,25 @@ for (const viewport of viewports) {
         await page.getByRole('link', { name: locale.lang.toUpperCase(), exact: true }).click();
         await expect(page).toHaveURL(new URL(locale.path, page.url()).href);
         await expect(page.locator('html')).toHaveAttribute('lang', locale.lang);
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText(locale.heading);
-        await expect(page.locator('main section')).toHaveCount(6);
-        await expect(page.locator('main article')).toHaveCount(10);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('A-Z Ecosystem');
+        await expect(page.locator('.languages [aria-current="page"]')).toHaveText(
+          locale.lang.toUpperCase(),
+        );
+        await expect(page.locator('main section')).toHaveCount(2);
+        await expect(page.locator('#projects article')).toHaveCount(4);
+        await expect(page.locator('#tools article h3')).toHaveText([
+          'Top Deck',
+          'Agent Kit',
+          'Local AI',
+          'Document AI',
+        ]);
+        await expect(page.locator('.navigation a')).toHaveCount(2);
+        await expect(page.locator('details, .status')).toHaveCount(0);
+        const demoButtons = page.locator('#projects .demo');
+        await expect(demoButtons).toHaveText(Array(4).fill(locale.demo));
+        expect(await demoButtons.evaluateAll((links) => links.map((link) => link.href))).toEqual(
+          demosFor(locale.lang),
+        );
 
         const theme = page.locator('#theme');
         for (const choice of ['light', 'dark']) {
@@ -73,26 +95,7 @@ for (const viewport of viewports) {
           await image.scrollIntoViewIfNeeded();
           await expect.poll(() => image.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
         }
-        const details = page.locator('details').first();
-        await details.locator('summary').press('Enter');
-        await expect(details.locator('dd').first()).toBeVisible();
-      }
-      if (baseURL === origin) {
-        for (const path of ['/az-care-demo/', '/az-platform-demo/']) {
-          await page.goto('/');
-          await page.locator(`a[href="${path}"]`).click();
-          await expect(page).toHaveURL(origin + path);
-          await page.locator('a[href="../portfolio/"]').first().click();
-          await expect(page).toHaveURL(origin + '/');
-          await expect(page.getByRole('heading', { level: 1 })).toHaveText(locales[0].heading);
-        }
-
-        for (const path of ['/taxsolutions/en', '/FlowerParadise/']) {
-          await page.goto('/');
-          await page.locator(`a[href="${origin + path}"]`).click();
-          await expect(page).toHaveURL(new RegExp(`^${origin + path}/?$`));
-          await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
-        }
+        await expect(page.locator('#projects article img')).toHaveCount(4);
       }
       expect(errors).toEqual([]);
     });
@@ -110,13 +113,6 @@ test('internal links and anchors resolve', async ({ page, request, baseURL }) =>
     routes.set('/' + name + '/', demo + name + '.html');
   }
 
-  const publicDemos = new Set([
-    origin + '/taxsolutions/en',
-    origin + '/taxsolutions/lv',
-    origin + '/taxsolutions/ru',
-    origin + '/FlowerParadise/',
-  ]);
-
   for (const locale of locales) {
     await page.goto(locale.path);
     const links = await page
@@ -126,14 +122,10 @@ test('internal links and anchors resolve', async ({ page, request, baseURL }) =>
       if (href.startsWith('#')) {
         expect(await page.locator(href).count(), `Missing anchor ${href}`).toBeGreaterThan(0);
       } else if (href.startsWith('https:')) {
-        expect(publicDemos.has(href), href).toBe(true);
+        expect(demosFor(locale.lang)).toContain(href);
         if (baseURL === origin) expect((await request.get(href)).ok(), href).toBe(true);
       } else {
-        // Project Pages are deployed from separate repositories.
-        const isProjectDemo =
-          href.startsWith('/az-care-demo/') || href.startsWith('/az-platform-demo/');
-        const response = await request.get(isProjectDemo ? origin + href : href);
-        expect(response.ok(), href).toBe(true);
+        expect((await request.get(href)).ok(), href).toBe(true);
       }
     }
   }
@@ -201,11 +193,11 @@ test('internal links and anchors resolve', async ({ page, request, baseURL }) =>
   }
   await page.goto('/#projects');
   await expect(page).toHaveURL(baseURL + '/#projects');
-  await expect(page.locator('main#projects')).toBeVisible();
+  await expect(page.locator('main #projects')).toBeVisible();
 
   await page.goto('/portfolio/#research');
-  await expect(page).toHaveURL(baseURL + '/#research-projects');
-  await expect(page.locator('#research-projects')).toBeVisible();
+  await expect(page).toHaveURL(baseURL + '/#projects');
+  await expect(page.locator('#projects')).toBeVisible();
 
   await page.goto('/azcare/#family');
   await expect(page).toHaveURL(demo + '#family');

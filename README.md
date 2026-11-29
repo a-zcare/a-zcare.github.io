@@ -1,11 +1,11 @@
-# A-Z project portfolio
+# A-Z Ecosystem
 
-The catalog is at `/`, with Latvian at `/portfolio/lv/` and Russian at
+The project showcase is at `/`, with Latvian at `/portfolio/lv/` and Russian at
 `/portfolio/ru/`. The old English route `/portfolio/` redirects to `/`. GitHub Pages
 serves the checked-in HTML directly.
 
 - Update the project entries and translations in `scripts/portfolio-content.mjs`.
-- Run `npm run build:portfolio` to regenerate the catalog and A-Z Care redirect documents.
+- Run `npm run build:portfolio` to regenerate the showcase and A-Z Care redirect documents.
 - Run `npm test` and `npm run test:e2e` to verify the generated site.
 - For a local preview, serve the repository with `python3 -m http.server 4173 --bind 127.0.0.1`
   and open `http://127.0.0.1:4173/`.

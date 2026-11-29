@@ -1,21 +1,16 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { formatPage, pages, redirects } from './build-portfolio.mjs';
-import { copy, languages, sections } from './portfolio-content.mjs';
-
-const requiredSections = [
-  'commercial',
-  'clients',
-  'open-source',
-  'ai-tools',
-  'enterprise',
-  'research',
-];
+import { copy, languages, projects, tools } from './portfolio-content.mjs';
 
 assert.deepEqual(languages, ['en', 'lv', 'ru']);
 assert.deepEqual(
-  sections.map(({ id }) => id),
-  requiredSections,
+  projects.map(({ name }) => name),
+  ['A-Z Care', 'A-Z Platform', 'TaxSolutions', 'Flower Paradise'],
+);
+assert.deepEqual(
+  tools.map(({ name }) => name),
+  ['Top Deck', 'Agent Kit', 'Local AI', 'Document AI'],
 );
 assert.equal(redirects.size, 12);
 
@@ -27,21 +22,16 @@ function checkTranslations(values, label) {
   );
 }
 
-for (const [key, values] of Object.entries(copy)) {
-  if (key !== 'status') checkTranslations(values, key);
-}
-for (const [key, values] of Object.entries(copy.status)) checkTranslations(values, key);
-
-for (const section of sections) {
-  checkTranslations(section.title, section.id);
-  assert(section.projects.length, section.id);
-  for (const project of section.projects) {
-    assert(project.name.trim() && project.stack.trim(), section.id);
-    assert(Object.hasOwn(copy.status, project.status), project.name);
-    checkTranslations(project.description, project.name + ' description');
-    checkTranslations(project.problem, project.name + ' problem');
-    if (project.image) assert(existsSync('portfolio/assets/' + project.image), project.image);
-    if (Array.isArray(project.demo)) checkTranslations(project.demo, project.name + ' demo');
+for (const [key, values] of Object.entries(copy)) checkTranslations(values, key);
+for (const entry of [...projects, ...tools]) checkTranslations(entry.description, entry.name);
+for (const project of projects) {
+  if (Array.isArray(project.image)) checkTranslations(project.image, project.name + ' screenshot');
+  for (const image of [project.image].flat()) {
+    assert(existsSync('portfolio/assets/' + image), image);
+  }
+  if (Array.isArray(project.demo)) checkTranslations(project.demo, project.name + ' demo');
+  for (const demo of [project.demo].flat()) {
+    assert.equal(new URL(demo).protocol, 'https:', project.name);
   }
 }
 
@@ -50,4 +40,6 @@ for (const [file, content] of pages) {
 }
 assert(existsSync('portfolio/assets/theme.js'));
 assert(existsSync('portfolio/assets/portfolio.css'));
-console.log('OK: 3 locales, 6 categories, 12 redirect documents, generated HTML and local assets');
+console.log(
+  'OK: 3 locales, 4 projects, 4 tools, 12 redirect documents, generated HTML and local assets',
+);
