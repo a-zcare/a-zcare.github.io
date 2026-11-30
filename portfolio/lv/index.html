@@ -13,32 +13,21 @@
     <link rel="alternate" hreflang="ru" href="https://a-zcare.github.io/portfolio/ru/" />
     <link rel="canonical" href="https://a-zcare.github.io/portfolio/lv/" />
     <link rel="stylesheet" href="/portfolio/assets/portfolio.css" />
-    <script src="/portfolio/assets/theme.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#projects">Pāriet pie projektiem</a>
     <header class="top">
       <div class="wrap top-inner">
         <a class="brand" href="/portfolio/lv/" aria-label="A-Z Ecosystem">A-Z</a>
-        <nav class="navigation" aria-label="Šajā lapā">
+        <nav class="navigation" aria-label="Vietnes sadaļas">
           <a href="#projects">Projekti</a>
           <a href="#tools">Rīki</a>
         </nav>
-        <div class="preferences">
-          <nav class="languages" aria-label="Valoda">
-            <a href="/" lang="en" hreflang="en">EN</a>
-            <a href="/portfolio/lv/" lang="lv" hreflang="lv" aria-current="page">LV</a>
-            <a href="/portfolio/ru/" lang="ru" hreflang="ru">RU</a>
-          </nav>
-          <label class="theme" hidden>
-            Motīvs
-            <select id="theme">
-              <option value="system">Sistēmas</option>
-              <option value="light">Gaišā</option>
-              <option value="dark">Tumšā</option>
-            </select>
-          </label>
-        </div>
+        <nav class="languages" aria-label="Valoda">
+          <a href="/" lang="en" hreflang="en">EN</a>
+          <a href="/portfolio/lv/" lang="lv" hreflang="lv" aria-current="page">LV</a>
+          <a href="/portfolio/ru/" lang="ru" hreflang="ru">RU</a>
+        </nav>
       </div>
     </header>
     <main class="wrap">
@@ -79,7 +68,10 @@
           />
           <div class="project-body">
             <h2>A-Z Platform</h2>
-            <p>Klienti, dokumenti, uzdevumi un pieprasījumi vienuviet.</p>
+            <p>
+              Klienti, dokumenti, uzdevumi un pieprasījumi vienuviet, ar Document AI skenējumiem un
+              PDF failiem.
+            </p>
             <a
               class="demo"
               href="https://a-zcare.github.io/az-platform-demo/"
@@ -128,28 +120,138 @@
             >
           </div>
         </article>
+        <article class="project">
+          <img
+            class="project-image"
+            src="/portfolio/assets/device-lab.png"
+            width="1200"
+            height="682"
+            loading="lazy"
+            alt="Ekrānattēls · Device Lab"
+          />
+          <div class="project-body">
+            <h2>Device Lab</h2>
+            <p>Iepazīstiet A-Z Care ierīces un pulksteņa saskarni.</p>
+            <a
+              class="demo"
+              href="https://a-zcare.github.io/az-care-demo/device-lab.html"
+              aria-label="Atvērt demonstrāciju · Device Lab"
+              >Atvērt demonstrāciju</a
+            >
+          </div>
+        </article>
+        <article class="project">
+          <div class="intranet-illustration" aria-hidden="true">
+            <div class="intranet-preview">
+              <div class="preview-bar">Iekštīkls</div>
+              <div class="preview-grid">
+                <div class="preview-panel">
+                  <strong>Ziņas un paziņojumi</strong>
+                  <p>Piektdien birojā notiks sēklu apmaiņa</p>
+                  <strong>Dokumenti un meklēšana</strong>
+                  <p>Biroja dārza ceļvedis.pdf</p>
+                </div>
+                <div class="preview-panel">
+                  <strong>Prombūtnes kalendārs</strong>
+                  <div class="preview-days">
+                    <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+                  </div>
+                  <p>Mira Linden · Atvaļinājums · 8.–10. jūnijs</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <h2>Iekštīkls</h2>
+            <p>
+              Darbinieku portāls uzņēmuma ziņām, iekšējiem dokumentiem, kontaktiem un prombūtnei.
+            </p>
+            <a class="demo case-link" href="/portfolio/lv/intranet/">Skatīt projekta aprakstu</a>
+          </div>
+        </article>
       </section>
       <section id="tools" class="tools" aria-labelledby="tools-title">
         <h2 id="tools-title">Rīki</h2>
-        <div class="tool-grid">
-          <article class="tool">
-            <h3>Top Deck</h3>
-            <p>Chrome jaunā cilne ar vizuālajām grāmatzīmēm un piezīmēm.</p>
-          </article>
-          <article class="tool">
-            <h3>Agent Kit</h3>
-            <p>
-              Atkārtoti izmantojamas instrukcijas un darba plūsmas programmatūras izstrādei ar MI.
-            </p>
-          </article>
-          <article class="tool">
-            <h3>Local AI</h3>
-            <p>Rīku komplekts lokālo MI modeļu izmēģināšanai ikdienas uzdevumos.</p>
-          </article>
-          <article class="tool">
-            <h3>Document AI</h3>
-            <p>Rīks teksta izgūšanai no skenētiem dokumentiem un PDF failiem un tā pārbaudei.</p>
-          </article>
+        <div class="tool-group">
+          <h3>Pārlūks</h3>
+          <div class="tool-grid">
+            <article class="tool">
+              <h4>Top Deck</h4>
+              <p>Chrome jaunā cilne ar vizuālajām grāmatzīmēm un piezīmēm.</p>
+              <a
+                class="repo"
+                href="https://github.com/a-zcare/top-deck"
+                aria-label="Skatīt GitHub · Top Deck"
+                >GitHub</a
+              >
+            </article>
+            <article class="tool">
+              <h4>Browser Bookmarks</h4>
+              <p>Ilustrācijas grāmatzīmju elementiem pārlūka sākumlapā.</p>
+            </article>
+          </div>
+        </div>
+        <div class="tool-group">
+          <h3>Mākslīgais intelekts</h3>
+          <div class="tool-grid">
+            <article class="tool">
+              <h4>AZ Agent Kit</h4>
+              <p>Atkārtoti izmantojamas instrukcijas un darba plūsmas MI izstrādes aģentiem.</p>
+              <a
+                class="repo"
+                href="https://github.com/a-zcare/az-agent-kit-public"
+                aria-label="Skatīt GitHub · AZ Agent Kit"
+                >GitHub</a
+              >
+            </article>
+            <article class="tool">
+              <h4>AZ Local AI</h4>
+              <p>
+                Darbiniet modeļus un MI rīkus lokāli tērzēšanai, dokumentu meklēšanai un radošam
+                darbam.
+              </p>
+              <a
+                class="repo"
+                href="https://github.com/a-zcare/az-local-ai-public"
+                aria-label="Skatīt GitHub · AZ Local AI"
+                >GitHub</a
+              >
+            </article>
+          </div>
+        </div>
+        <div class="tool-group">
+          <h3>Boti un integrācijas</h3>
+          <div class="tool-grid">
+            <article class="tool">
+              <h4>Azella Telegram platformai</h4>
+              <p>
+                Telegram bots personīgā kataloga meklēšanai un kārtošanai ar izvēles MI funkcijām.
+              </p>
+              <a
+                class="repo"
+                href="https://github.com/a-zcare/azella-telegram"
+                aria-label="Skatīt GitHub · Azella Telegram platformai"
+                >GitHub</a
+              >
+            </article>
+            <article class="tool">
+              <h4>Azella Discord platformai</h4>
+              <p>Discord bots privātai MI tērzēšanai ar jūsu izvēlētu pakalpojuma sniedzēju.</p>
+            </article>
+            <article class="tool">
+              <h4>Mute Sync</h4>
+              <p>
+                Kopīgojiet privātu Discord apklusināšanas sarakstu ar grupu un sekojiet manuālajiem
+                apstiprinājumiem.
+              </p>
+              <a
+                class="repo"
+                href="https://github.com/a-zcare/mute-sync"
+                aria-label="Skatīt GitHub · Mute Sync"
+                >GitHub</a
+              >
+            </article>
+          </div>
         </div>
       </section>
     </main>

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { toolGroups } from '../../scripts/portfolio-content.mjs';
 
 const origin = 'https://a-zcare.github.io';
 const viewports = [
@@ -19,6 +20,7 @@ const demosFor = (lang) => [
   origin + '/az-platform-demo/',
   origin + '/taxsolutions/' + lang + '/',
   origin + '/FlowerParadise/',
+  origin + '/az-care-demo/device-lab.html',
 ];
 
 for (const viewport of viewports) {
@@ -37,17 +39,15 @@ for (const viewport of viewports) {
         const error = request.failure()?.errorText;
         if (error !== 'net::ERR_ABORTED') errors.push(`${error} ${request.url()}`);
       });
-      await page.emulateMedia({ colorScheme: 'dark' });
+      await page.emulateMedia({ colorScheme: 'light' });
 
       await page.goto(locales[0].path);
       await expect(page).toHaveURL(new URL('/', page.url()).href);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('A-Z Ecosystem');
-      await expect(page.locator('html')).toHaveCSS('color-scheme', 'light dark');
-      const systemBackground = await page
-        .locator('body')
-        .evaluate((body) => getComputedStyle(body).backgroundColor);
-
-      for (const locale of locales) {
+      const repositories = toolGroups
+        .flatMap(({ tools }) => tools)
+        .flatMap(({ repo }) => (repo ? [repo] : []));
+      for (const [index, locale] of locales.entries()) {
         await page.getByRole('link', { name: locale.lang.toUpperCase(), exact: true }).click();
         await expect(page).toHaveURL(new URL(locale.path, page.url()).href);
         await expect(page.locator('html')).toHaveAttribute('lang', locale.lang);
@@ -55,47 +55,48 @@ for (const viewport of viewports) {
         await expect(page.locator('.languages [aria-current="page"]')).toHaveText(
           locale.lang.toUpperCase(),
         );
-        await expect(page.locator('main section')).toHaveCount(2);
-        await expect(page.locator('#projects article')).toHaveCount(4);
-        await expect(page.locator('#tools article h3')).toHaveText([
-          'Top Deck',
-          'Agent Kit',
-          'Local AI',
-          'Document AI',
-        ]);
-        await expect(page.locator('.navigation a')).toHaveCount(2);
-        await expect(page.locator('details, .status')).toHaveCount(0);
-        const demoButtons = page.locator('#projects .demo');
-        await expect(demoButtons).toHaveText(Array(4).fill(locale.demo));
+        await expect(page.locator('#projects article')).toHaveCount(6);
+        await expect(page.locator('#tools h3')).toHaveText(
+          toolGroups.map(({ title }) => title[index]),
+        );
+        await expect(page.locator('#tools h4')).toHaveText(
+          toolGroups.flatMap(({ tools }) =>
+            tools.map(({ name, localizedName }) => localizedName?.[index] ?? name),
+          ),
+        );
+        expect(
+          await page.locator('.repo').evaluateAll((links) => links.map((link) => link.href)),
+        ).toEqual(repositories);
+        await expect(page.locator('#theme')).toHaveCount(0);
+        const demoButtons = page.locator('#projects .demo:not(.case-link)');
+        await expect(demoButtons).toHaveText(Array(5).fill(locale.demo));
         expect(await demoButtons.evaluateAll((links) => links.map((link) => link.href))).toEqual(
           demosFor(locale.lang),
         );
-
-        const theme = page.locator('#theme');
-        for (const choice of ['light', 'dark']) {
-          await theme.selectOption(choice);
-          await expect(page.locator('html')).toHaveCSS('color-scheme', choice);
-          await expect
-            .poll(() =>
-              page.evaluate(
-                () =>
-                  document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
-              ),
-            )
-            .toBe(true);
+        for (const colorScheme of ['light', 'dark']) {
+          await page.emulateMedia({ colorScheme });
+          await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+          await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(16, 25, 19)');
+          expect(
+            await page.evaluate(() => document.documentElement.scrollWidth),
+          ).toBeLessThanOrEqual(viewport.width);
         }
-        await page.reload();
-        await expect(theme).toHaveValue('dark');
-        await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
-        await theme.selectOption('system');
-        await expect(page.locator('html')).not.toHaveAttribute('data-theme');
-        await expect(page.locator('body')).toHaveCSS('background-color', systemBackground);
-
         for (const image of await page.locator('img').all()) {
           await image.scrollIntoViewIfNeeded();
           await expect.poll(() => image.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
         }
-        await expect(page.locator('#projects article img')).toHaveCount(4);
+        await expect(page.locator('#projects article img')).toHaveCount(5);
+        await page.locator('.case-link').click();
+        await expect(page.locator('main#case h1')).toHaveText(
+          ['Intranet', 'Iekštīkls', 'Интранет'][index],
+        );
+        await expect(page.locator('.case-features section')).toHaveCount(4);
+        await expect(page.locator('figcaption')).toBeVisible();
+        await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+          viewport.width,
+        );
+        await page.locator('.brand').click();
       }
       expect(errors).toEqual([]);
     });
@@ -122,7 +123,10 @@ test('internal links and anchors resolve', async ({ page, request, baseURL }) =>
       if (href.startsWith('#')) {
         expect(await page.locator(href).count(), `Missing anchor ${href}`).toBeGreaterThan(0);
       } else if (href.startsWith('https:')) {
-        expect(demosFor(locale.lang)).toContain(href);
+        expect([
+          ...demosFor(locale.lang),
+          ...toolGroups.flatMap(({ tools }) => tools.map(({ repo }) => repo)),
+        ]).toContain(href);
         if (baseURL === origin) expect((await request.get(href)).ok(), href).toBe(true);
       } else {
         expect((await request.get(href)).ok(), href).toBe(true);

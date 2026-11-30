@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { format, resolveConfig } from 'prettier';
-import { copy, languages, projects, title, tools } from './portfolio-content.mjs';
+import { copy, intranet, languages, projects, title, toolGroups } from './portfolio-content.mjs';
 
 const demoHome = 'https://a-zcare.github.io/az-care-demo/';
 const portfolioPath = '/portfolio/';
@@ -39,6 +39,42 @@ const escape = (value) =>
 
 const languagePath = (language) => (language === 'en' ? '/' : `${portfolioPath}${language}/`);
 
+const casePath = (language) =>
+  `${language === 'en' ? portfolioPath : languagePath(language)}intranet/`;
+
+function intranetIllustration(index) {
+  const label = (key) => escape(copy[key][index]);
+  return `<div class="intranet-illustration" aria-hidden="true">
+    <div class="intranet-preview">
+      <div class="preview-bar">${escape(intranet.name[index])}</div>
+      <div class="preview-grid">
+        <div class="preview-panel">
+          <strong>${escape(intranet.features[0].title[index])}</strong>
+          <p>${label('mockNews')}</p>
+          <strong>${escape(intranet.features[1].title[index])}</strong>
+          <p>${label('mockDocument')}</p>
+        </div>
+        <div class="preview-panel">
+          <strong>${label('mockCalendar')}</strong>
+          <div class="preview-days"><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+          <p>Mira Linden · ${label('mockVacation')}</p>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function intranetCard(language, index) {
+  return `<article class="project">
+    ${intranetIllustration(index)}
+    <div class="project-body">
+      <h2>${escape(intranet.name[index])}</h2>
+      <p>${escape(intranet.description[index])}</p>
+      <a class="demo case-link" href="${casePath(language)}">${escape(copy.caseStudy[index])}</a>
+    </div>
+  </article>`;
+}
+
 function projectCard(project, index, position) {
   const label = (key) => escape(copy[key][index]);
   const name = escape(project.name);
@@ -58,33 +94,77 @@ function projectCard(project, index, position) {
 }
 
 function toolCard(tool, index) {
+  const name = escape(tool.localizedName?.[index] ?? tool.name);
+  const github = tool.repo
+    ? `<a class="repo" href="${escape(tool.repo)}" aria-label="${escape(copy.repositories[index])} · ${name}">GitHub</a>`
+    : '';
   return `<article class="tool">
-    <h3>${escape(tool.name)}</h3>
+    <h4>${name}</h4>
     <p>${escape(tool.description[index])}</p>
+    ${github}
   </article>`;
 }
 
-function portfolio(language, index) {
+function toolGroup(group, index) {
+  return `<div class="tool-group">
+    <h3>${escape(group.title[index])}</h3>
+    <div class="tool-grid">${group.tools.map((tool) => toolCard(tool, index)).join('\n')}</div>
+  </div>`;
+}
+
+function portfolio(language, index, isCase = false) {
   const label = (key) => escape(copy[key][index]);
+  const pagePath = isCase ? casePath : languagePath;
+  const pageTitle = isCase ? `${escape(intranet.name[index])} · ${title}` : title;
+  const description = isCase ? escape(intranet.description[index]) : label('intro');
+  const home = isCase ? languagePath(language) : '';
   const translations = languages
     .map(
       (locale) =>
-        `<a href="${languagePath(locale)}" lang="${locale}" hreflang="${locale}"${locale === language ? ' aria-current="page"' : ''}>${locale.toUpperCase()}</a>`,
+        `<a href="${pagePath(locale)}" lang="${locale}" hreflang="${locale}"${locale === language ? ' aria-current="page"' : ''}>${locale.toUpperCase()}</a>`,
     )
     .join('\n');
+  const content = isCase
+    ? `<main class="wrap" id="case" tabindex="-1">
+      <div class="intro">
+        <h1>${escape(intranet.name[index])}</h1>
+        <p>${description}</p>
+      </div>
+      <figure class="case-figure">
+        ${intranetIllustration(index)}
+        <figcaption>${label('caseIllustration')}</figcaption>
+      </figure>
+      <p class="case-platforms">${escape(intranet.platforms[index])}</p>
+      <div class="case-features">
+        ${intranet.features.map((feature) => `<section><h2>${escape(feature.title[index])}</h2><p>${escape(feature.text[index])}</p></section>`).join('\n')}
+      </div>
+    </main>`
+    : `<main class="wrap">
+      <div class="intro">
+        <h1>${title}</h1>
+        <p>${description}</p>
+      </div>
+      <section id="projects" class="project-grid" aria-label="${label('projects')}" tabindex="-1">
+        ${projects.map((project, position) => projectCard(project, index, position)).join('\n')}
+        ${intranetCard(language, index)}
+      </section>
+      <section id="tools" class="tools" aria-labelledby="tools-title">
+        <h2 id="tools-title">${label('tools')}</h2>
+        ${toolGroups.map((group) => toolGroup(group, index)).join('\n')}
+      </section>
+    </main>`;
   return `<!doctype html>
 <html lang="${language}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="${label('intro')}" />
-    <title>${title}</title>
-    ${languages.map((locale) => `<link rel="alternate" hreflang="${locale}" href="https://a-zcare.github.io${languagePath(locale)}" />`).join('\n')}
-    <link rel="canonical" href="https://a-zcare.github.io${languagePath(language)}" />
+    <meta name="description" content="${description}" />
+    <title>${pageTitle}</title>
+    ${languages.map((locale) => `<link rel="alternate" hreflang="${locale}" href="https://a-zcare.github.io${pagePath(locale)}" />`).join('\n')}
+    <link rel="canonical" href="https://a-zcare.github.io${pagePath(language)}" />
     <link rel="stylesheet" href="${assetsPath}portfolio.css" />
-    <script src="${assetsPath}theme.js" defer></script>
     ${
-      language === 'en'
+      !isCase && language === 'en'
         ? `<script>
       const legacyCareAnchors = ${JSON.stringify(legacyCareAnchors)};
       if (legacyCareAnchors.includes(location.hash.slice(1))) {
@@ -95,40 +175,18 @@ function portfolio(language, index) {
     }
   </head>
   <body>
-    <a class="skip" href="#projects">${label('skip')}</a>
+    <a class="skip" href="${isCase ? '#case' : '#projects'}">${label(isCase ? 'skipCase' : 'skip')}</a>
     <header class="top">
       <div class="wrap top-inner">
         <a class="brand" href="${languagePath(language)}" aria-label="${title}">A-Z</a>
         <nav class="navigation" aria-label="${label('navigation')}">
-          <a href="#projects">${label('projects')}</a>
-          <a href="#tools">${label('tools')}</a>
+          <a href="${home}#projects">${label('projects')}</a>
+          <a href="${home}#tools">${label('tools')}</a>
         </nav>
-        <div class="preferences">
-          <nav class="languages" aria-label="${label('languages')}">${translations}</nav>
-          <label class="theme" hidden>
-            ${label('theme')}
-            <select id="theme">
-              <option value="system">${label('system')}</option>
-              <option value="light">${label('light')}</option>
-              <option value="dark">${label('dark')}</option>
-            </select>
-          </label>
-        </div>
+        <nav class="languages" aria-label="${label('languages')}">${translations}</nav>
       </div>
     </header>
-    <main class="wrap">
-      <div class="intro">
-        <h1>${title}</h1>
-        <p>${label('intro')}</p>
-      </div>
-      <section id="projects" class="project-grid" aria-label="${label('projects')}" tabindex="-1">
-        ${projects.map((project, position) => projectCard(project, index, position)).join('\n')}
-      </section>
-      <section id="tools" class="tools" aria-labelledby="tools-title">
-        <h2 id="tools-title">${label('tools')}</h2>
-        <div class="tool-grid">${tools.map((tool) => toolCard(tool, index)).join('\n')}</div>
-      </section>
-    </main>
+    ${content}
   </body>
 </html>
 `;
@@ -178,6 +236,7 @@ for (const [file, target] of redirects) {
 }
 languages.forEach((language, index) => {
   pages.set(`${languagePath(language).slice(1)}index.html`, portfolio(language, index));
+  pages.set(`${casePath(language).slice(1)}index.html`, portfolio(language, index, true));
 });
 
 export function formatPage(path, content) {

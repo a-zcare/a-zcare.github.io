@@ -13,7 +13,6 @@
     <link rel="alternate" hreflang="ru" href="https://a-zcare.github.io/portfolio/ru/" />
     <link rel="canonical" href="https://a-zcare.github.io/" />
     <link rel="stylesheet" href="/portfolio/assets/portfolio.css" />
-    <script src="/portfolio/assets/theme.js" defer></script>
     <script>
       const legacyCareAnchors = [
         'audiences',
@@ -49,25 +48,15 @@
     <header class="top">
       <div class="wrap top-inner">
         <a class="brand" href="/" aria-label="A-Z Ecosystem">A-Z</a>
-        <nav class="navigation" aria-label="On this page">
+        <nav class="navigation" aria-label="Site sections">
           <a href="#projects">Projects</a>
           <a href="#tools">Tools</a>
         </nav>
-        <div class="preferences">
-          <nav class="languages" aria-label="Language">
-            <a href="/" lang="en" hreflang="en" aria-current="page">EN</a>
-            <a href="/portfolio/lv/" lang="lv" hreflang="lv">LV</a>
-            <a href="/portfolio/ru/" lang="ru" hreflang="ru">RU</a>
-          </nav>
-          <label class="theme" hidden>
-            Theme
-            <select id="theme">
-              <option value="system">System</option>
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-            </select>
-          </label>
-        </div>
+        <nav class="languages" aria-label="Language">
+          <a href="/" lang="en" hreflang="en" aria-current="page">EN</a>
+          <a href="/portfolio/lv/" lang="lv" hreflang="lv">LV</a>
+          <a href="/portfolio/ru/" lang="ru" hreflang="ru">RU</a>
+        </nav>
       </div>
     </header>
     <main class="wrap">
@@ -105,7 +94,10 @@
           />
           <div class="project-body">
             <h2>A-Z Platform</h2>
-            <p>Manage customers, documents, tasks, and requests in one workspace.</p>
+            <p>
+              Manage customers, documents, tasks, and requests in one workspace with Document AI for
+              scans and PDFs.
+            </p>
             <a
               class="demo"
               href="https://a-zcare.github.io/az-platform-demo/"
@@ -154,26 +146,132 @@
             >
           </div>
         </article>
+        <article class="project">
+          <img
+            class="project-image"
+            src="/portfolio/assets/device-lab.png"
+            width="1200"
+            height="682"
+            loading="lazy"
+            alt="Screenshot · Device Lab"
+          />
+          <div class="project-body">
+            <h2>Device Lab</h2>
+            <p>Explore the A-Z Care devices and watch interface.</p>
+            <a
+              class="demo"
+              href="https://a-zcare.github.io/az-care-demo/device-lab.html"
+              aria-label="Open demo · Device Lab"
+              >Open demo</a
+            >
+          </div>
+        </article>
+        <article class="project">
+          <div class="intranet-illustration" aria-hidden="true">
+            <div class="intranet-preview">
+              <div class="preview-bar">Intranet</div>
+              <div class="preview-grid">
+                <div class="preview-panel">
+                  <strong>News and announcements</strong>
+                  <p>Office seed swap on Friday</p>
+                  <strong>Documents and search</strong>
+                  <p>Office garden guide.pdf</p>
+                </div>
+                <div class="preview-panel">
+                  <strong>Absence calendar</strong>
+                  <div class="preview-days">
+                    <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+                  </div>
+                  <p>Mira Linden · Vacation · 8–10 June</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <h2>Intranet</h2>
+            <p>An employee portal for company news, internal documents, contacts, and time off.</p>
+            <a class="demo case-link" href="/portfolio/intranet/">View case study</a>
+          </div>
+        </article>
       </section>
       <section id="tools" class="tools" aria-labelledby="tools-title">
         <h2 id="tools-title">Tools</h2>
-        <div class="tool-grid">
-          <article class="tool">
-            <h3>Top Deck</h3>
-            <p>A Chrome new tab with visual bookmarks and notes.</p>
-          </article>
-          <article class="tool">
-            <h3>Agent Kit</h3>
-            <p>Reusable instructions and workflows for AI-assisted software development.</p>
-          </article>
-          <article class="tool">
-            <h3>Local AI</h3>
-            <p>A toolkit for trying out local AI models on everyday tasks.</p>
-          </article>
-          <article class="tool">
-            <h3>Document AI</h3>
-            <p>A tool for extracting and reviewing text from scans and PDFs.</p>
-          </article>
+        <div class="tool-group">
+          <h3>Browser</h3>
+          <div class="tool-grid">
+            <article class="tool">
+              <h4>Top Deck</h4>
+              <p>A Chrome new tab with visual bookmarks and notes.</p>
+              <a
+                class="repo"
+                href="https://github.com/a-zcare/top-deck"
+                aria-label="View on GitHub · Top Deck"
+                >GitHub</a
+              >
+            </article>
+            <article class="tool">
+              <h4>Browser Bookmarks</h4>
+              <p>Illustrations for bookmark tiles on browser start pages.</p>
+            </article>
+          </div>
+        </div>
+        <div class="tool-group">
+          <h3>Artificial Intelligence</h3>
+          <div class="tool-grid">
+            <article class="tool">
+              <h4>AZ Agent Kit</h4>
+              <p>Reusable instructions and workflows for AI coding agents.</p>
+              <a
+                class="repo"
+                href="https://github.com/a-zcare/az-agent-kit-public"
+                aria-label="View on GitHub · AZ Agent Kit"
+                >GitHub</a
+              >
+            </article>
+            <article class="tool">
+              <h4>AZ Local AI</h4>
+              <p>Run models and AI tools locally for chat, document search, and creative work.</p>
+              <a
+                class="repo"
+                href="https://github.com/a-zcare/az-local-ai-public"
+                aria-label="View on GitHub · AZ Local AI"
+                >GitHub</a
+              >
+            </article>
+          </div>
+        </div>
+        <div class="tool-group">
+          <h3>Bots and Integrations</h3>
+          <div class="tool-grid">
+            <article class="tool">
+              <h4>Azella for Telegram</h4>
+              <p>
+                A Telegram bot for searching and organizing a personal catalog, with optional AI.
+              </p>
+              <a
+                class="repo"
+                href="https://github.com/a-zcare/azella-telegram"
+                aria-label="View on GitHub · Azella for Telegram"
+                >GitHub</a
+              >
+            </article>
+            <article class="tool">
+              <h4>Azella for Discord</h4>
+              <p>A Discord bot for private AI chat using a provider you configure.</p>
+            </article>
+            <article class="tool">
+              <h4>Mute Sync</h4>
+              <p>
+                Share a private Discord mute list with a group and track manual mute confirmations.
+              </p>
+              <a
+                class="repo"
+                href="https://github.com/a-zcare/mute-sync"
+                aria-label="View on GitHub · Mute Sync"
+                >GitHub</a
+              >
+            </article>
+          </div>
         </div>
       </section>
     </main>
