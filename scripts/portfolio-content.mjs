@@ -4,9 +4,9 @@ export const projects = [
   {
     name: 'A-Z Care',
     description: [
-      'A family safety concept with interactive phone and watch simulations.',
-      'Ģimenes drošības koncepts ar interaktīvām tālruņa un pulksteņa simulācijām.',
-      'Концепция семейной безопасности с интерактивными симуляциями телефона и часов.',
+      'Interactive phone and watch simulations for family safety.',
+      'Interaktīvas tālruņa un pulksteņa simulācijas ģimenes drošībai.',
+      'Интерактивные симуляции телефона и часов для семейной безопасности.',
     ],
     image: 'showcase-care.webp',
     demo: `${host}/az-care-demo/`,
@@ -14,9 +14,9 @@ export const projects = [
   {
     name: 'A-Z Platform',
     description: [
-      'A workspace for managing customers, documents, tasks, and requests.',
-      'Darba vide klientu, dokumentu, uzdevumu un pieprasījumu pārvaldībai.',
-      'Рабочая среда для управления клиентами, документами, задачами и заявками.',
+      'Manage customers, documents, tasks, and requests in one workspace.',
+      'Klienti, dokumenti, uzdevumi un pieprasījumi vienuviet.',
+      'Клиенты, документы, задачи и заявки в одном рабочем пространстве.',
     ],
     image: 'showcase-platform.webp',
     demo: `${host}/az-platform-demo/`,
@@ -24,8 +24,8 @@ export const projects = [
   {
     name: 'TaxSolutions',
     description: [
-      'A website for exploring accounting services and tax consultations.',
-      'Vietne, kur iepazīt grāmatvedības pakalpojumus un nodokļu konsultācijas.',
+      'A website for accounting services and tax advice.',
+      'Grāmatvedības pakalpojumu un nodokļu konsultāciju vietne.',
       'Сайт бухгалтерских услуг и налоговых консультаций.',
     ],
     image: [
@@ -38,9 +38,9 @@ export const projects = [
   {
     name: 'Flower Paradise',
     description: [
-      'A florist storefront with bouquet collections for different occasions.',
-      'Ziedu veikala vitrīna ar pušķu kolekcijām dažādiem notikumiem.',
-      'Витрина цветочного магазина с коллекциями букетов для разных поводов.',
+      'A florist storefront with bouquets for every occasion.',
+      'Ziedu veikala vitrīna ar pušķiem dažādiem notikumiem.',
+      'Витрина цветочного магазина с букетами на разные случаи.',
     ],
     image: 'showcase-flower-paradise.webp',
     demo: `${host}/FlowerParadise/`,
@@ -87,9 +87,9 @@ export const title = 'A-Z Ecosystem';
 
 export const copy = {
   intro: [
-    'I build software for family safety and business operations, along with client websites and tools for everyday work.',
-    'Es veidoju risinājumus ģimenes drošībai un uzņēmumu darbam, kā arī klientu vietnes un rīkus ikdienai.',
-    'Создаю приложения для семейной безопасности и бизнеса, сайты для клиентов и инструменты для повседневной работы.',
+    'My portfolio of family safety products, business software, and client websites.',
+    'Mans portfolio ar risinājumiem ģimenes drošībai un uzņēmumu darbam, kā arī klientu vietnēm.',
+    'Моё портфолио продуктов для семейной безопасности и бизнеса, а также сайтов для клиентов.',
   ],
   skip: ['Skip to projects', 'Pāriet pie projektiem', 'Перейти к проектам'],
   navigation: ['On this page', 'Šajā lapā', 'На этой странице'],
