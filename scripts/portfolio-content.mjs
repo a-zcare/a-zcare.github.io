@@ -3,7 +3,7 @@
 export const site = 'https://a-zcare.github.io';
 export const github = 'https://github.com/a-zcare';
 export const careDemo = site + '/az-care-demo/';
-export const intro = 'A portfolio of business platforms, product concepts and open-source tools.';
+export const intro = 'Explore A-Z products, client demos and open-source tools.';
 
 const demo = (path) => site + path;
 const repo = (name) => github + '/' + name;
@@ -114,11 +114,49 @@ export const projects = [
     ],
   },
   {
+    id: 'azella',
+    slug: 'azella',
+    name: 'Azella',
+    summary: 'A Telegram and Discord assistant for personal catalogs and optional AI.',
+    group: 'products',
+    category: 'Messaging assistant',
+    description: 'A Telegram and Discord assistant for personal catalogs and optional AI.',
+    overview:
+      'Azella helps save, organize and find books, films, recipes, places and other personal entries. Discord has a standalone assistant mode and can connect to Studio for shared catalog workflows.',
+    status: 'Published source',
+    development:
+      'Telegram and Discord ship as separate packages with a shared Core. Studio is optional. A separate, optional Mute Sync service can be enabled for Discord.',
+    color: 'blue',
+    logo: { file: 'azella-mark.webp' },
+    screenshots: [
+      {
+        file: 'azella-concept.svg',
+        width: 1200,
+        height: 700,
+        alt: 'Concept illustration of an Azella conversation and fictional catalog items',
+        caption: 'Concept illustration · fictional catalog',
+      },
+    ],
+    github: repo('azella'),
+    stack: ['Python', 'SQLite', 'PostgreSQL for Studio', 'Docker Compose'],
+    features: [
+      ['Telegram catalogs', 'Save and find films, books, recipes, places and other entries.'],
+      [
+        'Discord assistant',
+        'Use standalone commands and optional AI, or connect Studio and Core for catalog features.',
+      ],
+      [
+        'Shared Core and Studio',
+        'Core shares providers and catalog metadata. Studio supports configured linked accounts and queued delivery.',
+      ],
+    ],
+  },
+  {
     id: 'taxsolutions',
     slug: 'taxsolutions',
     name: 'TaxSolutions',
     summary: 'An accounting site concept for services and consultation booking.',
-    group: 'products',
+    group: 'clients',
     category: 'Accounting services',
     description:
       'An accounting services website concept with service information and consultation scheduling flows.',
@@ -161,12 +199,12 @@ export const projects = [
     slug: 'flower-paradise',
     name: 'Flower Paradise',
     summary: 'A florist storefront concept with seasonal bouquets and a simulated cart.',
-    group: 'products',
+    group: 'clients',
     category: 'Florist storefront',
     description:
       'A florist storefront concept with seasonal collections, interactive bouquet options and a simulated cart.',
     overview:
-      'The storefront lets visitors browse flowers, explore seasonal arrangements and try ordering flows with fictional products and prices.',
+      'Browse flowers, explore seasonal arrangements and try ordering with fictional products and prices. Choose EN in the demo’s language menu to switch from Latvian to English.',
     status: 'Public concept demo',
     development:
       'Cart, checkout and reservation flows are browser-local simulations. The demo uses fictional order data.',
@@ -185,7 +223,7 @@ export const projects = [
         height: 682,
         small: 'showcase-flower-paradise-640.webp',
         alt: 'Flower Paradise storefront with seasonal bouquet photography',
-        caption: 'Public storefront demo',
+        caption: 'Public storefront demo in English',
       },
     ],
     demo: demo('/FlowerParadise/'),
@@ -210,7 +248,7 @@ export const projects = [
     description:
       'Launch coding agents, manage a persistent task queue and run optional local AI services from one workspace.',
     overview:
-      'AZ AI Center gives developers a single place to launch Claude Code or Codex in a project, manage queued tasks and opt into local models through Ollama.',
+      'AZ AI Center launches Claude Code or Codex, manages the task queue and connects to optional local models through Ollama. AZ Agent Kit is a reusable catalog of workflow instructions that you can use on its own or select per project in AI Center.',
     status: 'Published source and releases',
     development:
       'Public releases and setup documentation are available. Providers, models and optional services depend on the local setup.',
@@ -243,7 +281,7 @@ export const projects = [
       ['Persistent task queue', 'View task status and pause, resume or retry queue work.'],
       [
         'Agent Kit sources',
-        'Add Git-based skill catalogs pinned to a revision, or link a local catalog.',
+        'Select workflows for planning, implementation, testing and release review. AI Center pins Git catalogs to a commit and can also read local catalogs.',
       ],
     ],
   },
@@ -285,44 +323,6 @@ export const projects = [
       ['Visual bookmarks', 'Organize links into groups and profiles.'],
       ['Notes and search', 'Find tiles, Chrome bookmarks and notes from the workspace.'],
       ['Calendar', 'View local events and optionally connect Google Calendar.'],
-    ],
-  },
-  {
-    id: 'azella',
-    slug: 'azella',
-    name: 'Azella',
-    summary: 'A Telegram and Discord assistant for personal catalogs and optional AI.',
-    group: 'tools',
-    category: 'Messaging assistant',
-    description: 'A Telegram and Discord assistant for personal catalogs and optional AI.',
-    overview:
-      'Azella helps save, organize and find books, films, recipes, places and other personal entries. Discord has a standalone assistant mode and can connect to Studio for shared catalog workflows.',
-    status: 'Published source',
-    development:
-      'Telegram and Discord ship as separate packages with a shared Core. Studio is optional. A separate, optional Mute Sync service can be enabled for Discord.',
-    color: 'blue',
-    logo: { file: 'azella-mark.webp' },
-    screenshots: [
-      {
-        file: 'azella-concept.svg',
-        width: 1200,
-        height: 700,
-        alt: 'Concept illustration of an Azella conversation and fictional catalog items',
-        caption: 'Concept illustration · fictional catalog',
-      },
-    ],
-    github: repo('azella'),
-    stack: ['Python', 'SQLite', 'PostgreSQL for Studio', 'Docker Compose'],
-    features: [
-      ['Telegram catalogs', 'Save and find films, books, recipes, places and other entries.'],
-      [
-        'Discord assistant',
-        'Use standalone commands and optional AI, or connect Studio and Core for catalog features.',
-      ],
-      [
-        'Shared Core and Studio',
-        'Core shares providers and catalog metadata. Studio supports configured linked accounts and queued delivery.',
-      ],
     ],
   },
 ];

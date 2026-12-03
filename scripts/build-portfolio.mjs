@@ -5,7 +5,15 @@ import { careDemo, github, intro, projects, site } from './portfolio-content.mjs
 
 const assets = '/portfolio/assets/';
 const title = 'A-Z Portfolio';
-const groups = { products: 'Products & Platforms', tools: 'Open Source & Tools' };
+const groups = {
+  products: {
+    id: 'projects',
+    name: 'A-Z Products',
+    aliases: ['commercial', 'enterprise', 'research-projects'],
+  },
+  clients: { id: 'clients', name: 'Client Projects', aliases: [] },
+  tools: { id: 'tools', name: 'Open Source & Tools', aliases: ['open-source', 'ai-tools'] },
+};
 export const legacyCareAnchors = [
   'audiences',
   'connect',
@@ -50,8 +58,7 @@ function anchor(name, url, className = '', icon = '', label = '') {
 function navigation(home) {
   const links = [
     ['Home', '/'],
-    [groups.products, '/#projects'],
-    [groups.tools, '/#tools'],
+    ...Object.values(groups).map(({ id, name }) => [name, '/#' + id]),
     ['About', '/#about'],
     ['GitHub', github],
   ];
@@ -116,7 +123,7 @@ function logo({ logo }) {
 
 function screenshot(shot, { lead = false, card = false } = {}) {
   const view = card && shot.card ? { ...shot, ...shot.card } : shot;
-  const sizes = card ? '(max-width: 720px) 30vw, 130px' : '(max-width: 720px) 100vw, 1100px';
+  const sizes = card ? '(max-width: 360px) 84px, 112px' : '(max-width: 720px) 100vw, 1100px';
   const srcset =
     card && view.preview
       ? ` srcset="${assets + view.preview} 320w, ${assets + view.file} ${view.width}w" sizes="${sizes}"`
@@ -156,26 +163,23 @@ function projectLinks(project, card = false) {
 
 function card(project) {
   const shot = project.screenshots[0];
-  return `<article class="project-card project-${project.id} tone-${project.color}">
+  return `<article class="project-card tone-${project.color}">
     <div class="card-copy">
       <div class="project-category">${logo(project)}<span>${escape(project.category)}</span></div>
       <h3>${escape(project.name)}</h3>
     </div>
-    <p class="card-description">${escape(project.summary)}</p>
-    ${shot.card ? screenshot(shot, { card: true }) : ''}
+    <div class="card-body">
+      <p class="card-description">${escape(project.summary)}</p>
+      ${shot.card ? screenshot(shot, { card: true }) : ''}
+    </div>
     ${projectLinks(project, true)}
   </article>`;
 }
 
-const legacyPortfolioAnchors = {
-  projects: ['commercial', 'clients', 'enterprise', 'research-projects'],
-  tools: ['open-source', 'ai-tools'],
-};
-
-function section(group, id) {
+function section(group, { id, name, aliases }) {
   return `<section class="project-section shell" id="${id}" aria-labelledby="${id}-heading" tabindex="-1">
-    ${legacyPortfolioAnchors[id].map((anchor) => `<span id="${anchor}" class="legacy-anchor" aria-hidden="true"></span>`).join('')}
-    <div class="section-heading"><h2 id="${id}-heading">${escape(groups[group])}</h2></div>
+    ${aliases.map((alias) => `<span id="${alias}" class="legacy-anchor" aria-hidden="true"></span>`).join('')}
+    <div class="section-heading"><h2 id="${id}-heading">${escape(name)}</h2></div>
     <div class="project-grid grid-${group}">
       ${projects
         .filter((project) => project.group === group)
@@ -195,8 +199,9 @@ const home = documentPage(
       <h1>A-Z <span>Projects</span></h1>
       <p class="lead">${intro}</p>
     </div>
-    ${section('products', 'projects')}
-    ${section('tools', 'tools')}
+    ${Object.entries(groups)
+      .map(([group, settings]) => section(group, settings))
+      .join('')}
     <section class="shell about" id="about" aria-labelledby="about-heading" tabindex="-1">
       <h2 id="about-heading">About A-Z</h2>
       <div><p>A-Z is an independent technology initiative building business platforms, digital product concepts and open-source tools. This portfolio brings together public demos, project notes and source repositories.</p>
@@ -216,6 +221,7 @@ function detail(project, previous, next) {
         `<div${name === 'Intranet' ? ' id="intranet"' : ''}><dt>${escape(name)}</dt><dd>${escape(text)}</dd></div>`,
     )
     .join('');
+  const { id, name } = groups[project.group];
   return documentPage(
     projectPath(project),
     `${project.name} · ${title}`,
@@ -223,7 +229,7 @@ function detail(project, previous, next) {
     `
   <main class="shell detail tone-${project.color}" id="main" tabindex="-1">
     <div class="detail-heading">
-      ${anchor(groups[project.group], project.group === 'products' ? '/#projects' : '/#tools', 'back-link')}
+      ${anchor(name, '/#' + id, 'back-link')}
       <div class="project-category">${logo(project)}<span>${escape(project.category)}</span></div>
       <h1>${escape(project.name)}</h1>
       <p class="lead">${escape(project.description)}</p>
