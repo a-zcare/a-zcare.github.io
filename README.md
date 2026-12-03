@@ -51,6 +51,6 @@ The full captures remain on the project pages.
 Portfolio captures come from the public demos and the public documentation for
 [AZ AI Center](https://github.com/a-zcare/az-local-ai) and
 [Chrome Tabdeck](https://github.com/a-zcare/chrome-tabdeck). The Azella concept
-illustration uses fictional catalog entries. Product marks come from the
+illustration on its project page uses fictional catalog entries. Product marks come from the
 public demos or source repositories where available. Geist is bundled under
 the [SIL Open Font License](portfolio/assets/OFL-geist.txt).

@@ -53,6 +53,8 @@ test('home sections, project links and detail navigation match the registry', as
   await expect(page.locator('#tools article h3')).toHaveText(
     projects.slice(4).map(({ name }) => name),
   );
+  await expect(page.locator('.project-card .card-figure img')).toHaveCount(6);
+  await expect(page.locator('.project-card img[src$="azella-concept.svg"]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Device Lab' })).toHaveAttribute(
     'href',
     careDemo + 'device-lab.html',

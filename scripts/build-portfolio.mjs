@@ -126,7 +126,7 @@ function screenshot(shot, { lead = false, card = false } = {}) {
         ? ` srcset="${assets + view.small} 640w, ${assets + view.file} ${view.width}w" sizes="${sizes}"`
         : '';
   const image = `<img src="${assets + view.file}" alt="${escape(view.alt)}" width="${view.width}" height="${view.height}"${srcset} ${lead ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
-  return `<figure class="${card ? 'card-figure' : 'gallery-figure'}">${image}${!card || shot.file.endsWith('.svg') ? `<figcaption>${escape(shot.caption)}</figcaption>` : ''}</figure>`;
+  return `<figure class="${card ? 'card-figure' : 'gallery-figure'}">${image}${!card ? `<figcaption>${escape(shot.caption)}</figcaption>` : ''}</figure>`;
 }
 
 function projectLinks(project, card = false) {
@@ -163,13 +163,14 @@ function projectLinks(project, card = false) {
 }
 
 function card(project) {
+  const shot = project.screenshots[0];
   return `<article class="project-card project-${project.id} tone-${project.color}">
     <div class="card-copy">
       <div class="project-category">${logo(project)}<span>${escape(project.category)}</span></div>
       <h3>${escape(project.name)}</h3>
       <p class="card-description">${escape(project.summary)}</p>
     </div>
-    ${screenshot(project.screenshots[0], { card: true })}
+    ${shot.card ? screenshot(shot, { card: true }) : ''}
     ${projectLinks(project, true)}
   </article>`;
 }
