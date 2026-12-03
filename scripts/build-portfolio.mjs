@@ -116,9 +116,7 @@ function logo({ logo }) {
 
 function screenshot(shot, { lead = false, card = false } = {}) {
   const view = card && shot.card ? { ...shot, ...shot.card } : shot;
-  const sizes = card
-    ? '(max-width: 720px) 40vw, (max-width: 1100px) 21vw, 235px'
-    : '(max-width: 720px) 100vw, 1100px';
+  const sizes = card ? '(max-width: 720px) 30vw, 130px' : '(max-width: 720px) 100vw, 1100px';
   const srcset =
     card && view.preview
       ? ` srcset="${assets + view.preview} 320w, ${assets + view.file} ${view.width}w" sizes="${sizes}"`
@@ -133,13 +131,7 @@ function projectLinks(project, card = false) {
   const links = [];
   if (card)
     links.push(
-      anchor(
-        'Project details',
-        projectPath(project),
-        'primary-link',
-        arrow,
-        `Project details · ${project.name}`,
-      ),
+      anchor('Details', projectPath(project), 'primary-link', arrow, `Details · ${project.name}`),
     );
   if (project.demo)
     links.push(
@@ -168,8 +160,8 @@ function card(project) {
     <div class="card-copy">
       <div class="project-category">${logo(project)}<span>${escape(project.category)}</span></div>
       <h3>${escape(project.name)}</h3>
-      <p class="card-description">${escape(project.summary)}</p>
     </div>
+    <p class="card-description">${escape(project.summary)}</p>
     ${shot.card ? screenshot(shot, { card: true }) : ''}
     ${projectLinks(project, true)}
   </article>`;

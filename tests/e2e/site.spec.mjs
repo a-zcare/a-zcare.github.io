@@ -8,6 +8,7 @@ const viewports = [
   { width: 390, height: 844 },
   { width: 768, height: 1024 },
   { width: 1024, height: 768 },
+  { width: 1280, height: 900 },
   { width: 1440, height: 900 },
 ];
 
@@ -36,6 +37,14 @@ for (const viewport of viewports) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
           viewport.width,
         );
+        if (path === '/' && viewport.width === 320) {
+          const card = page.locator('.project-card').first();
+          const summary = await card.locator('.card-description').boundingBox();
+          const image = await card.locator('.card-figure img').boundingBox();
+          expect(summary.width).toBeGreaterThan(220);
+          expect(image.height).toBeLessThanOrEqual(70);
+          await expect(card.locator('.actions')).toHaveCSS('height', '44px');
+        }
         expect(errors).toEqual([]);
       });
     }
@@ -60,11 +69,12 @@ test('home sections, project links and detail navigation match the registry', as
     careDemo + 'device-lab.html',
   );
   for (const project of projects) {
-    await expect(
-      page.getByRole('link', { name: 'Project details · ' + project.name }),
-    ).toHaveAttribute('href', `/projects/${project.slug}/`);
+    await expect(page.getByRole('link', { name: 'Details · ' + project.name })).toHaveAttribute(
+      'href',
+      `/projects/${project.slug}/`,
+    );
   }
-  await page.getByRole('link', { name: 'Project details · ' + projects[0].name }).click();
+  await page.getByRole('link', { name: 'Details · ' + projects[0].name }).click();
   for (const [index, project] of projects.entries()) {
     await expect(page).toHaveURL(baseURL + paths[index + 1]);
     await expect(page.getByRole('heading', { name: 'Development status' })).toBeVisible();

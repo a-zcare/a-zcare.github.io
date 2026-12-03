@@ -13,7 +13,7 @@ export const projects = [
     id: 'az-platform',
     slug: 'az-platform',
     name: 'A-Z Platform',
-    summary: 'A modular workspace for customer records, document workflows and the intranet.',
+    summary: 'Customer records, document workflows and intranet tools in one workspace.',
     group: 'products',
     category: 'Business platform',
     description:
@@ -65,7 +65,7 @@ export const projects = [
     id: 'az-care',
     slug: 'az-care',
     name: 'A-Z Care',
-    summary: 'Explore family check-ins and safety alerts on a simulated phone and watch.',
+    summary: 'Try family check-ins and safety alerts on a simulated phone and watch.',
     group: 'products',
     category: 'Family safety concept',
     description:
@@ -117,7 +117,7 @@ export const projects = [
     id: 'taxsolutions',
     slug: 'taxsolutions',
     name: 'TaxSolutions',
-    summary: 'An accounting site concept for finding services and scheduling consultations.',
+    summary: 'An accounting site concept for services and consultation booking.',
     group: 'products',
     category: 'Accounting services',
     description:
@@ -160,8 +160,7 @@ export const projects = [
     id: 'flower-paradise',
     slug: 'flower-paradise',
     name: 'Flower Paradise',
-    summary:
-      'A florist storefront concept with seasonal collections, bouquet options and a simulated cart.',
+    summary: 'A florist storefront concept with seasonal bouquets and a simulated cart.',
     group: 'products',
     category: 'Florist storefront',
     description:

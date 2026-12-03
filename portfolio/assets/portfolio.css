@@ -270,12 +270,12 @@ img {
 
 .project-card {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  grid-template-areas: 'copy media' 'links links';
-  grid-template-rows: 1fr auto;
-  align-items: center;
-  gap: 8px 12px;
-  padding: 14px 14px 4px;
+  grid-template-columns: minmax(0, 1fr) clamp(82px, 30%, 130px);
+  grid-template-areas: 'copy media' 'summary summary' 'links links';
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  gap: 6px 12px;
+  padding: 12px 14px 3px;
   min-width: 0;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -293,33 +293,25 @@ img {
 }
 
 .grid-tools {
-  grid-template-columns: minmax(0, 1.37fr) repeat(2, minmax(0, 0.815fr));
-}
-
-.project-chrome-tabdeck {
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1.04fr) minmax(0, 0.8fr);
 }
 
 .project-azella {
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'copy' 'links';
+  grid-template-areas: 'copy' 'summary' 'links';
 }
 
 @media (min-width: 1101px) {
   .project-flower-paradise {
-    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 175px);
-    grid-template-areas: 'copy links media';
-    grid-template-rows: auto;
-    gap: 22px;
-    padding-bottom: 14px;
+    grid-template-columns: minmax(0, 1fr) max-content 130px;
+    grid-template-areas: 'copy links media' 'summary links media';
+    grid-template-rows: auto 1fr;
+    column-gap: 22px;
+    padding-bottom: 12px;
   }
 
-  .project-flower-paradise .card-figure img {
-    max-height: 99px;
-  }
-
-  .project-az-ai-center {
-    padding-inline: 16px;
+  .project-flower-paradise > .actions {
+    align-self: center;
   }
 }
 
@@ -344,7 +336,7 @@ img {
 
 .card-copy {
   grid-area: copy;
-  align-self: start;
+  align-self: center;
   min-width: 0;
 }
 
@@ -394,13 +386,14 @@ img {
 
 .card-copy h3 {
   margin-top: 8px;
-  font-size: clamp(1.2rem, 1.9vw, 1.65rem);
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
   text-wrap: initial;
 }
 
 .card-description {
-  max-width: 56ch;
-  margin-top: 6px;
+  grid-area: summary;
+  max-width: 62ch;
+  text-wrap: initial;
   color: var(--secondary);
   font-size: 0.875rem;
   line-height: 1.4;
@@ -414,7 +407,7 @@ img {
 
 .project-card > .actions {
   grid-area: links;
-  gap: 0 12px;
+  gap: 0 10px;
 }
 
 .project-card > .actions a {
@@ -432,13 +425,14 @@ img {
 
 .card-figure {
   grid-area: media;
+  align-self: center;
   min-width: 0;
 }
 
 .card-figure img {
   width: 100%;
   height: auto;
-  max-height: 188px;
+  max-height: 70px;
   object-fit: contain;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -696,8 +690,8 @@ figcaption {
     gap: 5px;
   }
 
-  .card-figure img {
-    max-height: 155px;
+  .project-card {
+    padding-inline: 12px;
   }
 
   .project-section {
