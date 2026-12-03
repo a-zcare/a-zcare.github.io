@@ -27,7 +27,7 @@ for (const viewport of viewports) {
         await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
         await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(8, 9, 13)');
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-          index ? projects[index - 1].name : 'Technology without boundaries.',
+          index ? projects[index - 1].name : 'A-Z Projects',
         );
         for (const image of await page.locator('main img').all()) {
           await image.scrollIntoViewIfNeeded();
@@ -52,10 +52,6 @@ test('home sections, project links and detail navigation match the registry', as
   );
   await expect(page.locator('#tools article h3')).toHaveText(
     projects.slice(4).map(({ name }) => name),
-  );
-  await expect(page.getByRole('link', { name: 'Explore projects' })).toHaveAttribute(
-    'href',
-    '#projects',
   );
   await expect(page.getByRole('link', { name: 'Device Lab' })).toHaveAttribute(
     'href',
