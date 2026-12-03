@@ -115,22 +115,23 @@ function logo({ logo }) {
 }
 
 function screenshot(shot, { lead = false, card = false } = {}) {
-  const sizes = card ? '(max-width: 720px) 100vw, 65vw' : '(max-width: 720px) 100vw, 1100px';
-  const image = `<img src="${assets + shot.file}" alt="${escape(shot.alt)}" width="${shot.width}" height="${shot.height}"${shot.small ? ` srcset="${assets + shot.small} 640w, ${assets + shot.file} ${shot.width}w" sizes="${sizes}"` : ''} ${lead ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
-  return `<figure class="${card ? 'card-figure' : 'gallery-figure'}">${image}${!card || shot.file.endsWith('.svg') ? `<figcaption>${escape(shot.caption)}</figcaption>` : ''}</figure>`;
+  const view = card && shot.card ? { ...shot, ...shot.card } : shot;
+  const sizes = card ? '(max-width: 720px) 30vw, 130px' : '(max-width: 720px) 100vw, 1100px';
+  const srcset =
+    card && view.preview
+      ? ` srcset="${assets + view.preview} 320w, ${assets + view.file} ${view.width}w" sizes="${sizes}"`
+      : !card && view.small
+        ? ` srcset="${assets + view.small} 640w, ${assets + view.file} ${view.width}w" sizes="${sizes}"`
+        : '';
+  const image = `<img src="${assets + view.file}" alt="${escape(view.alt)}" width="${view.width}" height="${view.height}"${srcset} ${lead ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
+  return `<figure class="${card ? 'card-figure' : 'gallery-figure'}">${image}${!card ? `<figcaption>${escape(shot.caption)}</figcaption>` : ''}</figure>`;
 }
 
 function projectLinks(project, card = false) {
   const links = [];
   if (card)
     links.push(
-      anchor(
-        'Project details',
-        projectPath(project),
-        'primary-link',
-        arrow,
-        `Project details · ${project.name}`,
-      ),
+      anchor('Details', projectPath(project), 'primary-link', arrow, `Details · ${project.name}`),
     );
   if (project.demo)
     links.push(
@@ -146,7 +147,7 @@ function projectLinks(project, card = false) {
     if (!card || name === 'Device Lab')
       links.push(anchor(name, url, card ? '' : 'button', external));
   }
-  if (project.github)
+  if (project.github && (!card || project.id !== 'az-care'))
     links.push(
       anchor('GitHub', project.github, card ? '' : 'button', external, `GitHub · ${project.name}`),
     );
@@ -154,15 +155,15 @@ function projectLinks(project, card = false) {
 }
 
 function card(project) {
+  const shot = project.screenshots[0];
   return `<article class="project-card project-${project.id} tone-${project.color}">
     <div class="card-copy">
       <div class="project-category">${logo(project)}<span>${escape(project.category)}</span></div>
       <h3>${escape(project.name)}</h3>
-      <p class="card-description">${escape(project.description)}</p>
-      <p class="status">${escape(project.status)}</p>
-      ${projectLinks(project, true)}
     </div>
-    ${screenshot(project.screenshots[0], { card: true })}
+    <p class="card-description">${escape(project.summary)}</p>
+    ${shot.card ? screenshot(shot, { card: true }) : ''}
+    ${projectLinks(project, true)}
   </article>`;
 }
 
@@ -191,16 +192,8 @@ const home = documentPage(
   `
   <main id="main" tabindex="-1">
     <div class="shell hero">
-      <div class="hero-copy">
-        <p class="eyebrow">INDEPENDENT TECHNOLOGY DEVELOPMENT</p>
-        <h1>Technology without boundaries.</h1>
-        <p class="lead">${intro}</p>
-        <div class="actions">
-          ${anchor('Explore projects', '#projects', 'button button-primary', arrow)}
-          ${anchor('GitHub', github, 'button', external)}
-        </div>
-      </div>
-      <div class="hero-art"><img src="${assets}ecosystem.svg" alt="" width="620" height="560" fetchpriority="high" /></div>
+      <h1>A-Z <span>Projects</span></h1>
+      <p class="lead">${intro}</p>
     </div>
     ${section('products', 'projects')}
     ${section('tools', 'tools')}

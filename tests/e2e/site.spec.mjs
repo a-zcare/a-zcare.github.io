@@ -8,6 +8,7 @@ const viewports = [
   { width: 390, height: 844 },
   { width: 768, height: 1024 },
   { width: 1024, height: 768 },
+  { width: 1280, height: 900 },
   { width: 1440, height: 900 },
 ];
 
@@ -27,7 +28,7 @@ for (const viewport of viewports) {
         await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
         await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(8, 9, 13)');
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-          index ? projects[index - 1].name : 'Technology without boundaries.',
+          index ? projects[index - 1].name : 'A-Z Projects',
         );
         for (const image of await page.locator('main img').all()) {
           await image.scrollIntoViewIfNeeded();
@@ -36,6 +37,14 @@ for (const viewport of viewports) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
           viewport.width,
         );
+        if (path === '/' && viewport.width === 320) {
+          const card = page.locator('.project-card').first();
+          const summary = await card.locator('.card-description').boundingBox();
+          const image = await card.locator('.card-figure img').boundingBox();
+          expect(summary.width).toBeGreaterThan(220);
+          expect(image.height).toBeLessThanOrEqual(70);
+          await expect(card.locator('.actions')).toHaveCSS('height', '44px');
+        }
         expect(errors).toEqual([]);
       });
     }
@@ -53,20 +62,19 @@ test('home sections, project links and detail navigation match the registry', as
   await expect(page.locator('#tools article h3')).toHaveText(
     projects.slice(4).map(({ name }) => name),
   );
-  await expect(page.getByRole('link', { name: 'Explore projects' })).toHaveAttribute(
-    'href',
-    '#projects',
-  );
+  await expect(page.locator('.project-card .card-figure img')).toHaveCount(6);
+  await expect(page.locator('.project-card img[src$="azella-concept.svg"]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Device Lab' })).toHaveAttribute(
     'href',
     careDemo + 'device-lab.html',
   );
   for (const project of projects) {
-    await expect(
-      page.getByRole('link', { name: 'Project details · ' + project.name }),
-    ).toHaveAttribute('href', `/projects/${project.slug}/`);
+    await expect(page.getByRole('link', { name: 'Details · ' + project.name })).toHaveAttribute(
+      'href',
+      `/projects/${project.slug}/`,
+    );
   }
-  await page.getByRole('link', { name: 'Project details · ' + projects[0].name }).click();
+  await page.getByRole('link', { name: 'Details · ' + projects[0].name }).click();
   for (const [index, project] of projects.entries()) {
     await expect(page).toHaveURL(baseURL + paths[index + 1]);
     await expect(page.getByRole('heading', { name: 'Development status' })).toBeVisible();

@@ -3,8 +3,7 @@
 export const site = 'https://a-zcare.github.io';
 export const github = 'https://github.com/a-zcare';
 export const careDemo = site + '/az-care-demo/';
-export const intro =
-  'Building intelligent platforms, digital products and open-source tools for a connected world.';
+export const intro = 'A portfolio of business platforms, product concepts and open-source tools.';
 
 const demo = (path) => site + path;
 const repo = (name) => github + '/' + name;
@@ -14,6 +13,7 @@ export const projects = [
     id: 'az-platform',
     slug: 'az-platform',
     name: 'A-Z Platform',
+    summary: 'Customer records, document workflows and intranet tools in one workspace.',
     group: 'products',
     category: 'Business platform',
     description:
@@ -22,12 +22,19 @@ export const projects = [
       'A-Z Platform brings everyday operations into one workspace. The public walkthrough uses fictional examples to show how teams could move between customer records, work queues, approvals and internal information.',
     status: 'Public product walkthrough',
     development:
-      'The public walkthrough is a static mock-up with fictional records. The platform includes customer records, document workflows, an Intranet and background jobs. The standalone document service, Builder and the Intranet variants have separate integration work.',
+      'The public walkthrough is a static mock-up with fictional records. The platform includes customer records, document workflows, an Intranet and background jobs.',
     color: 'blue',
     logo: { text: 'A–Z' },
     screenshots: [
       {
         file: 'showcase-platform.webp',
+        card: {
+          file: 'showcase-platform-card-640.webp',
+          preview: 'showcase-platform-card-320.webp',
+          width: 640,
+          height: 251,
+          alt: 'Sample dashboard showing work queues and fictional customer records',
+        },
         width: 1200,
         height: 682,
         small: 'showcase-platform-640.webp',
@@ -58,6 +65,7 @@ export const projects = [
     id: 'az-care',
     slug: 'az-care',
     name: 'A-Z Care',
+    summary: 'Try family check-ins and safety alerts on a simulated phone and watch.',
     group: 'products',
     category: 'Family safety concept',
     description:
@@ -72,6 +80,12 @@ export const projects = [
     screenshots: [
       {
         file: 'showcase-care.webp',
+        card: {
+          file: 'showcase-care-640.webp',
+          preview: 'showcase-care-card-320.webp',
+          width: 640,
+          height: 364,
+        },
         width: 1200,
         height: 682,
         small: 'showcase-care-640.webp',
@@ -103,6 +117,7 @@ export const projects = [
     id: 'taxsolutions',
     slug: 'taxsolutions',
     name: 'TaxSolutions',
+    summary: 'An accounting site concept for services and consultation booking.',
     group: 'products',
     category: 'Accounting services',
     description:
@@ -117,6 +132,12 @@ export const projects = [
     screenshots: [
       {
         file: 'showcase-taxsolutions-en.webp',
+        card: {
+          file: 'showcase-taxsolutions-en-640.webp',
+          preview: 'showcase-taxsolutions-en-card-320.webp',
+          width: 640,
+          height: 364,
+        },
         width: 1200,
         height: 682,
         small: 'showcase-taxsolutions-en-640.webp',
@@ -139,6 +160,7 @@ export const projects = [
     id: 'flower-paradise',
     slug: 'flower-paradise',
     name: 'Flower Paradise',
+    summary: 'A florist storefront concept with seasonal bouquets and a simulated cart.',
     group: 'products',
     category: 'Florist storefront',
     description:
@@ -153,6 +175,12 @@ export const projects = [
     screenshots: [
       {
         file: 'showcase-flower-paradise.webp',
+        card: {
+          file: 'showcase-flower-paradise-640.webp',
+          preview: 'showcase-flower-paradise-card-320.webp',
+          width: 640,
+          height: 364,
+        },
         width: 1200,
         height: 682,
         small: 'showcase-flower-paradise-640.webp',
@@ -176,6 +204,7 @@ export const projects = [
     id: 'az-ai-center',
     slug: 'az-ai-center',
     name: 'AZ AI Center',
+    summary: 'Launch coding agents, queue tasks and manage optional local AI services.',
     group: 'tools',
     category: 'Local AI tooling',
     description:
@@ -190,6 +219,13 @@ export const projects = [
     screenshots: [
       {
         file: 'ai-center.webp',
+        card: {
+          file: 'ai-center-card-640.webp',
+          preview: 'ai-center-card-320.webp',
+          width: 640,
+          height: 439,
+          alt: 'Launcher controls for local services, applications and coding agents',
+        },
         width: 644,
         height: 768,
         alt: 'AZ AI Center launcher in a test session with agent, service and queue controls',
@@ -215,6 +251,7 @@ export const projects = [
     id: 'chrome-tabdeck',
     slug: 'chrome-tabdeck',
     name: 'Chrome Tabdeck',
+    summary: 'A Chrome new tab workspace for bookmarks, notes and calendars.',
     group: 'tools',
     category: 'Browser extension',
     description:
@@ -229,6 +266,12 @@ export const projects = [
     screenshots: [
       {
         file: 'tabdeck.webp',
+        card: {
+          file: 'tabdeck-640.webp',
+          preview: 'tabdeck-card-320.webp',
+          width: 640,
+          height: 400,
+        },
         width: 1200,
         height: 750,
         small: 'tabdeck-640.webp',
@@ -248,6 +291,7 @@ export const projects = [
     id: 'azella',
     slug: 'azella',
     name: 'Azella',
+    summary: 'A Telegram and Discord assistant for personal catalogs and optional AI.',
     group: 'tools',
     category: 'Messaging assistant',
     description: 'A Telegram and Discord assistant for personal catalogs and optional AI.',
@@ -255,7 +299,7 @@ export const projects = [
       'Azella helps save, organize and find books, films, recipes, places and other personal entries. Discord has a standalone assistant mode and can connect to Studio for shared catalog workflows.',
     status: 'Published source',
     development:
-      'Telegram and Discord ship as separate packages with a shared Core. Studio is optional. Mute Sync is a separate project and its integration is planned.',
+      'Telegram and Discord ship as separate packages with a shared Core. Studio is optional. A separate, optional Mute Sync service can be enabled for Discord.',
     color: 'blue',
     logo: { file: 'azella-mark.webp' },
     screenshots: [

@@ -11,6 +11,7 @@ const publicFields = new Set([
   'group',
   'category',
   'description',
+  'summary',
   'overview',
   'status',
   'development',
@@ -65,8 +66,11 @@ for (const project of projects) {
     [project.logo, ['file', 'text']],
     ...project.screenshots.map((shot) => [
       shot,
-      ['file', 'width', 'height', 'small', 'alt', 'caption'],
+      ['file', 'width', 'height', 'small', 'alt', 'caption', 'card'],
     ]),
+    ...project.screenshots
+      .filter(({ card }) => card)
+      .map(({ card }) => [card, ['file', 'preview', 'width', 'height', 'alt']]),
     ...(project.links ?? []).map((link) => [link, ['name', 'url']]),
   ]) {
     assert(
@@ -92,7 +96,12 @@ for (const project of projects) {
   assert(project.screenshots.length > 0 && project.features.length > 0 && project.stack.length > 0);
   for (const asset of [
     project.logo.file,
-    ...project.screenshots.flatMap(({ file, small }) => [file, small]),
+    ...project.screenshots.flatMap(({ file, small, card }) => [
+      file,
+      small,
+      card?.file,
+      card?.preview,
+    ]),
   ].filter(Boolean)) {
     assert.match(asset, /^[a-z0-9][a-z0-9.-]+\.(?:png|webp|svg)$/);
     assert(readFileSync(join('portfolio/assets', asset)).length > 0, asset);
