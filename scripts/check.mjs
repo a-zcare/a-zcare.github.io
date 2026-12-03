@@ -47,15 +47,17 @@ assert.deepEqual(
   [
     'az-platform',
     'az-care',
+    'azella',
     'taxsolutions',
     'flower-paradise',
     'az-ai-center',
     'chrome-tabdeck',
-    'azella',
   ],
 );
-assert.equal(projects.filter(({ group }) => group === 'products').length, 4);
-assert.equal(projects.filter(({ group }) => group === 'tools').length, 3);
+assert.deepEqual(
+  projects.map(({ group }) => group),
+  ['products', 'products', 'products', 'clients', 'clients', 'tools', 'tools'],
+);
 
 for (const project of projects) {
   assert(

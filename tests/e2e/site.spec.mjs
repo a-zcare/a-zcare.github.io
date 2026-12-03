@@ -37,14 +37,6 @@ for (const viewport of viewports) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
           viewport.width,
         );
-        if (path === '/' && viewport.width === 320) {
-          const card = page.locator('.project-card').first();
-          const summary = await card.locator('.card-description').boundingBox();
-          const image = await card.locator('.card-figure img').boundingBox();
-          expect(summary.width).toBeGreaterThan(220);
-          expect(image.height).toBeLessThanOrEqual(70);
-          await expect(card.locator('.actions')).toHaveCSS('height', '44px');
-        }
         expect(errors).toEqual([]);
       });
     }
@@ -56,12 +48,13 @@ test('home sections, project links and detail navigation match the registry', as
   baseURL,
 }) => {
   await page.goto('/');
-  await expect(page.locator('#projects article h3')).toHaveText(
-    projects.slice(0, 4).map(({ name }) => name),
-  );
-  await expect(page.locator('#tools article h3')).toHaveText(
-    projects.slice(4).map(({ name }) => name),
-  );
+  await expect(page.locator('#projects article h3')).toHaveText([
+    'A-Z Platform',
+    'A-Z Care',
+    'Azella',
+  ]);
+  await expect(page.locator('#clients article h3')).toHaveText(['TaxSolutions', 'Flower Paradise']);
+  await expect(page.locator('#tools article h3')).toHaveText(['AZ AI Center', 'Chrome Tabdeck']);
   await expect(page.locator('.project-card .card-figure img')).toHaveCount(6);
   await expect(page.locator('.project-card img[src$="azella-concept.svg"]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Device Lab' })).toHaveAttribute(
@@ -92,6 +85,32 @@ test('home sections, project links and detail navigation match the registry', as
   await expect(page).toHaveURL(baseURL + paths[1]);
 });
 
+test('client cards pair on desktop and stack with compact previews on mobile', async ({ page }) => {
+  for (const width of [320, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const [tax, flower] = await page.locator('#clients article').all();
+    const [first, second] = await Promise.all([tax.boundingBox(), flower.boundingBox()]);
+    expect(first.width).toBeCloseTo(second.width, 0);
+    if (width > 320) {
+      expect(first.y).toBe(second.y);
+      expect(first.height).toBe(second.height);
+      expect(second.x).toBeGreaterThan(first.x + first.width);
+    } else {
+      expect(first.x).toBe(second.x);
+      expect(second.y).toBeGreaterThan(first.y + first.height);
+      for (const actions of await page.locator('.project-card .actions').all()) {
+        await expect(actions).toHaveCSS('height', '45px');
+      }
+    }
+    for (const image of await page.locator('.card-figure img').all()) {
+      const bounds = await image.boundingBox();
+      expect(bounds.width).toBeLessThanOrEqual(112);
+      expect(bounds.height).toBeLessThanOrEqual(63);
+    }
+  }
+});
+
 test('mobile menu and skip link work with a keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
@@ -109,9 +128,9 @@ test('mobile menu and skip link work with a keyboard', async ({ page }) => {
   await expect(menu).toBeFocused();
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden();
   await page.keyboard.press('Enter');
-  await page.getByRole('link', { name: 'Open Source & Tools', exact: true }).press('Enter');
-  await expect(page).toHaveURL(/#tools$/);
-  await expect(page.locator('#tools')).toBeFocused();
+  await page.getByRole('link', { name: 'Client Projects', exact: true }).press('Enter');
+  await expect(page).toHaveURL(/#clients$/);
+  await expect(page.locator('#clients')).toBeFocused();
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden();
 });
 
