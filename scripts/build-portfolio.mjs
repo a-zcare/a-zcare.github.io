@@ -1,12 +1,12 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { format, resolveConfig } from 'prettier';
-import { copy, intranet, languages, projects, title, toolGroups } from './portfolio-content.mjs';
+import { careDemo, github, intro, projects, site } from './portfolio-content.mjs';
 
-const demoHome = 'https://a-zcare.github.io/az-care-demo/';
-const portfolioPath = '/portfolio/';
-const assetsPath = `${portfolioPath}assets/`;
-const legacyCareAnchors = [
+const assets = '/portfolio/assets/';
+const title = 'A-Z Portfolio';
+const groups = { products: 'Products & Platforms', tools: 'Open Source & Tools' };
+export const legacyCareAnchors = [
   'audiences',
   'connect',
   'family',
@@ -30,217 +30,288 @@ const legacyCareAnchors = [
   'watchValue',
   'watchWave',
 ];
+
 const escape = (value) =>
   value
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
+const projectPath = ({ slug }) => `/projects/${slug}/`;
+const arrow =
+  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const external =
+  '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-const languagePath = (language) => (language === 'en' ? '/' : `${portfolioPath}${language}/`);
+function anchor(name, url, className = '', icon = '', label = '') {
+  return `<a href="${escape(url)}"${className ? ` class="${className}"` : ''}${label ? ` aria-label="${escape(label)}"` : ''}>${escape(name)}${icon}</a>`;
+}
 
-const casePath = (language) =>
-  `${language === 'en' ? portfolioPath : languagePath(language)}intranet/`;
-
-function intranetIllustration(index) {
-  const label = (key) => escape(copy[key][index]);
-  return `<div class="intranet-illustration" aria-hidden="true">
-    <div class="intranet-preview">
-      <div class="preview-bar">${escape(intranet.name[index])}</div>
-      <div class="preview-grid">
-        <div class="preview-panel">
-          <strong>${escape(intranet.features[0].title[index])}</strong>
-          <p>${label('mockNews')}</p>
-          <strong>${escape(intranet.features[1].title[index])}</strong>
-          <p>${label('mockDocument')}</p>
-        </div>
-        <div class="preview-panel">
-          <strong>${label('mockCalendar')}</strong>
-          <div class="preview-days"><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
-          <p>Mira Linden · ${label('mockVacation')}</p>
-        </div>
-      </div>
+function navigation(home) {
+  const links = [
+    ['Home', '/'],
+    [groups.products, '/#projects'],
+    [groups.tools, '/#tools'],
+    ['About', '/#about'],
+    ['GitHub', github],
+  ];
+  return `<header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="/" aria-label="A-Z Portfolio home"><img src="${assets}mark.svg" width="36" height="36" alt="" /><span>A-Z</span></a>
+      <nav class="desktop-nav" aria-label="Main">${links.map(([name, url]) => (name === 'Home' && home ? '<a href="/" aria-current="page">Home</a>' : anchor(name, url, '', name === 'GitHub' ? external : ''))).join('')}</nav>
+      <details class="mobile-menu">
+        <summary>Menu<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 6h12M3 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <nav aria-label="Main">${links.map(([name, url]) => anchor(name, url, '', name === 'GitHub' ? external : '')).join('')}</nav>
+      </details>
     </div>
-  </div>`;
+  </header>`;
 }
 
-function intranetCard(language, index) {
-  return `<article class="project">
-    ${intranetIllustration(index)}
-    <div class="project-body">
-      <h2>${escape(intranet.name[index])}</h2>
-      <p>${escape(intranet.description[index])}</p>
-      <a class="demo case-link" href="${casePath(language)}">${escape(copy.caseStudy[index])}</a>
-    </div>
-  </article>`;
-}
-
-function projectCard(project, index, position) {
-  const label = (key) => escape(copy[key][index]);
-  const name = escape(project.name);
-  const image = Array.isArray(project.image) ? project.image[index] : project.image;
-  const demo = Array.isArray(project.demo) ? project.demo[index] : project.demo;
-
-  return `<article class="project">
-    <img class="project-image" src="${assetsPath}${escape(image)}"
-      width="1200" height="682"${position > 1 ? ' loading="lazy"' : ''}
-      alt="${label('screenshot')} · ${name}" />
-    <div class="project-body">
-      <h2>${name}</h2>
-      <p>${escape(project.description[index])}</p>
-      <a class="demo" href="${escape(demo)}" aria-label="${label('demo')} · ${name}">${label('demo')}</a>
-    </div>
-  </article>`;
-}
-
-function toolCard(tool, index) {
-  const name = escape(tool.localizedName?.[index] ?? tool.name);
-  const github = tool.repo
-    ? `<a class="repo" href="${escape(tool.repo)}" aria-label="${escape(copy.repositories[index])} · ${name}">GitHub</a>`
-    : '';
-  return `<article class="tool">
-    <h4>${name}</h4>
-    <p>${escape(tool.description[index])}</p>
-    ${github}
-  </article>`;
-}
-
-function toolGroup(group, index) {
-  return `<div class="tool-group">
-    <h3>${escape(group.title[index])}</h3>
-    <div class="tool-grid">${group.tools.map((tool) => toolCard(tool, index)).join('\n')}</div>
-  </div>`;
-}
-
-function portfolio(language, index, isCase = false) {
-  const label = (key) => escape(copy[key][index]);
-  const pagePath = isCase ? casePath : languagePath;
-  const pageTitle = isCase ? `${escape(intranet.name[index])} · ${title}` : title;
-  const description = isCase ? escape(intranet.description[index]) : label('intro');
-  const home = isCase ? languagePath(language) : '';
-  const translations = languages
-    .map(
-      (locale) =>
-        `<a href="${pagePath(locale)}" lang="${locale}" hreflang="${locale}"${locale === language ? ' aria-current="page"' : ''}>${locale.toUpperCase()}</a>`,
-    )
-    .join('\n');
-  const content = isCase
-    ? `<main class="wrap" id="case" tabindex="-1">
-      <div class="intro">
-        <h1>${escape(intranet.name[index])}</h1>
-        <p>${description}</p>
-      </div>
-      <figure class="case-figure">
-        ${intranetIllustration(index)}
-        <figcaption>${label('caseIllustration')}</figcaption>
-      </figure>
-      <p class="case-platforms">${escape(intranet.platforms[index])}</p>
-      <div class="case-features">
-        ${intranet.features.map((feature) => `<section><h2>${escape(feature.title[index])}</h2><p>${escape(feature.text[index])}</p></section>`).join('\n')}
-      </div>
-    </main>`
-    : `<main class="wrap">
-      <div class="intro">
-        <h1>${title}</h1>
-        <p>${description}</p>
-      </div>
-      <section id="projects" class="project-grid" aria-label="${label('projects')}" tabindex="-1">
-        ${projects.map((project, position) => projectCard(project, index, position)).join('\n')}
-        ${intranetCard(language, index)}
-      </section>
-      <section id="tools" class="tools" aria-labelledby="tools-title">
-        <h2 id="tools-title">${label('tools')}</h2>
-        ${toolGroups.map((group) => toolGroup(group, index)).join('\n')}
-      </section>
-    </main>`;
+function documentPage(path, pageTitle, description, main, script = '') {
   return `<!doctype html>
-<html lang="${language}">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="${description}" />
-    <title>${pageTitle}</title>
-    ${languages.map((locale) => `<link rel="alternate" hreflang="${locale}" href="https://a-zcare.github.io${pagePath(locale)}" />`).join('\n')}
-    <link rel="canonical" href="https://a-zcare.github.io${pagePath(language)}" />
-    <link rel="stylesheet" href="${assetsPath}portfolio.css" />
-    ${
-      !isCase && language === 'en'
-        ? `<script>
-      const legacyCareAnchors = ${JSON.stringify(legacyCareAnchors)};
-      if (legacyCareAnchors.includes(location.hash.slice(1))) {
-        location.replace('${demoHome}' + location.hash);
-      }
-    </script>`
-        : ''
-    }
-  </head>
-  <body>
-    <a class="skip" href="${isCase ? '#case' : '#projects'}">${label(isCase ? 'skipCase' : 'skip')}</a>
-    <header class="top">
-      <div class="wrap top-inner">
-        <a class="brand" href="${languagePath(language)}" aria-label="${title}">A-Z</a>
-        <nav class="navigation" aria-label="${label('navigation')}">
-          <a href="${home}#projects">${label('projects')}</a>
-          <a href="${home}#tools">${label('tools')}</a>
-        </nav>
-        <nav class="languages" aria-label="${label('languages')}">${translations}</nav>
-      </div>
-    </header>
-    ${content}
-  </body>
-</html>
-`;
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#08090D" />
+  <meta name="description" content="${escape(description)}" />
+  <title>${escape(pageTitle)}</title>
+  <link rel="canonical" href="${site + path}" />
+  <link rel="icon" href="${assets}mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="${assets}geist.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="${assets}portfolio.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="${title}" />
+  <meta property="og:title" content="${escape(pageTitle)}" />
+  <meta property="og:description" content="${escape(description)}" />
+  <meta property="og:url" content="${site + path}" />
+  <meta property="og:image" content="${site + assets}social.png" />
+  <meta property="og:image:alt" content="A-Z Portfolio and its geometric ecosystem illustration" />
+  <meta name="twitter:card" content="summary_large_image" />
+  ${script}
+  <script src="${assets}navigation.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  ${navigation(path === '/')}
+  ${main}
+  <footer class="site-footer">
+    <div class="shell footer-layout">
+      <a class="brand" href="/" aria-label="A-Z Portfolio home"><img src="${assets}mark.svg" width="32" height="32" alt="" /><span>A-Z</span></a>
+      ${anchor('About', '/#about')}
+      ${anchor('GitHub', github, '', external)}
+    </div>
+  </footer>
+</body>
+</html>`;
 }
 
-export const pages = new Map();
-export const redirects = new Map([
-  ['portfolio/index.html', '/'],
-  ['azcare/index.html', demoHome],
-]);
-for (const route of ['ecosystem', 'hardware', 'watch', 'device-lab', 'privacy']) {
-  const target = `${demoHome}${route}.html`;
-  redirects.set(`${route}.html`, target);
-  redirects.set(`${route}/index.html`, target);
+function logo({ logo }) {
+  const content = logo.file
+    ? `<img src="${assets + logo.file}" width="28" height="28" alt="" />`
+    : escape(logo.text);
+  return `<span class="product-mark" aria-hidden="true">${content}</span>`;
 }
-for (const [file, target] of redirects) {
-  const isPortfolio = target === '/';
-  const pageTitle = isPortfolio ? title : 'A-Z Care';
-  pages.set(
-    file,
-    `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="canonical" href="${target}" />
-    <script>
-      if (location.hash) {
-        const target = new URL(document.querySelector('link[rel="canonical"]').href);
-        target.hash = ${isPortfolio ? "location.hash === '#research' ? '#projects' : " : ''}location.hash;
-        location.replace(target);
-      }
-    </script>
-    <meta http-equiv="refresh" content="0; url=${target}" />
-    <title>${pageTitle}</title>
-  </head>
-  <body>
-    <main>
-      <h1>${pageTitle}</h1>
-      <p><a href="${target}">Continue to ${pageTitle}</a></p>
-      ${isPortfolio ? '' : `<p><a href="/">${title}</a></p>`}
-    </main>
-  </body>
-</html>
-`,
+
+function screenshot(shot, { lead = false, card = false } = {}) {
+  const sizes = card ? '(max-width: 720px) 100vw, 65vw' : '(max-width: 720px) 100vw, 1100px';
+  const image = `<img src="${assets + shot.file}" alt="${escape(shot.alt)}" width="${shot.width}" height="${shot.height}"${shot.small ? ` srcset="${assets + shot.small} 640w, ${assets + shot.file} ${shot.width}w" sizes="${sizes}"` : ''} ${lead ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
+  return `<figure class="${card ? 'card-figure' : 'gallery-figure'}">${image}${!card || shot.file.endsWith('.svg') ? `<figcaption>${escape(shot.caption)}</figcaption>` : ''}</figure>`;
+}
+
+function projectLinks(project, card = false) {
+  const links = [];
+  if (card)
+    links.push(
+      anchor(
+        'Project details',
+        projectPath(project),
+        'primary-link',
+        arrow,
+        `Project details · ${project.name}`,
+      ),
+    );
+  if (project.demo)
+    links.push(
+      anchor(
+        'Live Demo',
+        project.demo,
+        card ? '' : 'button button-primary',
+        external,
+        `Live Demo · ${project.name}`,
+      ),
+    );
+  for (const { name, url } of project.links ?? []) {
+    if (!card || name === 'Device Lab')
+      links.push(anchor(name, url, card ? '' : 'button', external));
+  }
+  if (project.github)
+    links.push(
+      anchor('GitHub', project.github, card ? '' : 'button', external, `GitHub · ${project.name}`),
+    );
+  return `<div class="actions">${links.join('')}</div>`;
+}
+
+function card(project) {
+  return `<article class="project-card project-${project.id} tone-${project.color}">
+    <div class="card-copy">
+      <div class="project-category">${logo(project)}<span>${escape(project.category)}</span></div>
+      <h3>${escape(project.name)}</h3>
+      <p class="card-description">${escape(project.description)}</p>
+      <p class="status">${escape(project.status)}</p>
+      ${projectLinks(project, true)}
+    </div>
+    ${screenshot(project.screenshots[0], { card: true })}
+  </article>`;
+}
+
+const legacyPortfolioAnchors = {
+  projects: ['commercial', 'clients', 'enterprise', 'research-projects'],
+  tools: ['open-source', 'ai-tools'],
+};
+
+function section(group, id) {
+  return `<section class="project-section shell" id="${id}" aria-labelledby="${id}-heading" tabindex="-1">
+    ${legacyPortfolioAnchors[id].map((anchor) => `<span id="${anchor}" class="legacy-anchor" aria-hidden="true"></span>`).join('')}
+    <div class="section-heading"><h2 id="${id}-heading">${escape(groups[group])}</h2></div>
+    <div class="project-grid grid-${group}">
+      ${projects
+        .filter((project) => project.group === group)
+        .map(card)
+        .join('')}
+    </div>
+  </section>`;
+}
+
+const home = documentPage(
+  '/',
+  `A-Z Portfolio · Independent Technology Development`,
+  intro,
+  `
+  <main id="main" tabindex="-1">
+    <div class="shell hero">
+      <div class="hero-copy">
+        <p class="eyebrow">INDEPENDENT TECHNOLOGY DEVELOPMENT</p>
+        <h1>Technology without boundaries.</h1>
+        <p class="lead">${intro}</p>
+        <div class="actions">
+          ${anchor('Explore projects', '#projects', 'button button-primary', arrow)}
+          ${anchor('GitHub', github, 'button', external)}
+        </div>
+      </div>
+      <div class="hero-art"><img src="${assets}ecosystem.svg" alt="" width="620" height="560" fetchpriority="high" /></div>
+    </div>
+    ${section('products', 'projects')}
+    ${section('tools', 'tools')}
+    <section class="shell about" id="about" aria-labelledby="about-heading" tabindex="-1">
+      <h2 id="about-heading">About A-Z</h2>
+      <div><p>A-Z is an independent technology initiative building business platforms, digital product concepts and open-source tools. This portfolio brings together public demos, project notes and source repositories.</p>
+      ${anchor('A-Z on GitHub', github, 'primary-link', external)}</div>
+    </section>
+  </main>`,
+  `<script>
+    const legacy = ${JSON.stringify(legacyCareAnchors)};
+    if (legacy.includes(location.hash.slice(1))) location.replace('${careDemo}' + location.search + location.hash);
+  </script>`,
+);
+
+function detail(project, previous, next) {
+  const features = project.features
+    .map(
+      ([name, text]) =>
+        `<div${name === 'Intranet' ? ' id="intranet"' : ''}><dt>${escape(name)}</dt><dd>${escape(text)}</dd></div>`,
+    )
+    .join('');
+  return documentPage(
+    projectPath(project),
+    `${project.name} · ${title}`,
+    project.description,
+    `
+  <main class="shell detail tone-${project.color}" id="main" tabindex="-1">
+    <div class="detail-heading">
+      ${anchor(groups[project.group], project.group === 'products' ? '/#projects' : '/#tools', 'back-link')}
+      <div class="project-category">${logo(project)}<span>${escape(project.category)}</span></div>
+      <h1>${escape(project.name)}</h1>
+      <p class="lead">${escape(project.description)}</p>
+      <p class="status">${escape(project.status)}</p>
+      ${projectLinks(project)}
+    </div>
+    <section class="gallery" aria-label="Project gallery">
+      ${project.screenshots.map((shot, index) => screenshot(shot, { lead: index === 0 })).join('')}
+    </section>
+    <div class="detail-content">
+      <section><h2>Overview</h2><p>${escape(project.overview)}</p></section>
+      <section><h2>Features</h2><dl class="features">${features}</dl></section>
+      <section><h2>Technology</h2><ul class="stack">${project.stack.map((item) => `<li>${escape(item)}</li>`).join('')}</ul></section>
+      <section><h2>Development status</h2><p>${escape(project.development)}</p></section>
+    </div>
+    <nav class="project-nav" aria-label="Project navigation">
+      <a href="${projectPath(previous)}"><span>Previous project</span>${escape(previous.name)}</a>
+      <a href="${projectPath(next)}"><span>Next project</span>${escape(next.name)}${arrow}</a>
+    </nav>
+  </main>`,
   );
 }
-languages.forEach((language, index) => {
-  pages.set(`${languagePath(language).slice(1)}index.html`, portfolio(language, index));
-  pages.set(`${casePath(language).slice(1)}index.html`, portfolio(language, index, true));
-});
 
-export function formatPage(path, content) {
-  return resolveConfig(path).then((options) => format(content, { ...options, filepath: path }));
+export const redirects = new Map([
+  ['portfolio/index.html', '/'],
+  ['portfolio/lv/index.html', '/'],
+  ['portfolio/ru/index.html', '/'],
+  ['portfolio/intranet/index.html', '/projects/az-platform/#intranet'],
+  ['portfolio/lv/intranet/index.html', '/projects/az-platform/#intranet'],
+  ['portfolio/ru/intranet/index.html', '/projects/az-platform/#intranet'],
+  ['azcare/index.html', careDemo],
+]);
+for (const route of ['ecosystem', 'hardware', 'watch', 'device-lab', 'privacy']) {
+  redirects.set(`${route}.html`, `${careDemo}${route}.html`);
+  redirects.set(`${route}/index.html`, `${careDemo}${route}.html`);
+}
+
+function redirectPage(target) {
+  const portfolioHome = target === '/';
+  const care = target.startsWith(careDemo);
+  const label = care ? 'A-Z Care' : portfolioHome ? title : 'A-Z Platform';
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="${care ? target : site + target.split('#')[0]}" />
+  <link rel="stylesheet" href="${assets}portfolio.css" />
+  <script>
+    const destination = new URL(${JSON.stringify(target)}, location.origin);
+    destination.search = location.search;
+    ${portfolioHome ? "destination.hash = location.hash === '#research' ? '#projects' : location.hash;" : care ? 'destination.hash = location.hash;' : ''}
+    location.replace(destination);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=${target}" /></noscript>
+  <title>${label}</title>
+</head>
+<body><main class="shell redirect"><h1>${label}</h1><p>${anchor(`Continue to ${label}`, target)}</p></main></body>
+</html>`;
+}
+
+export const pages = new Map([['index.html', home]]);
+for (const [index, project] of projects.entries()) {
+  const previous = projects[(index + projects.length - 1) % projects.length];
+  const next = projects[(index + 1) % projects.length];
+  pages.set(projectPath(project).slice(1) + 'index.html', detail(project, previous, next));
+}
+for (const [path, target] of redirects) pages.set(path, redirectPage(target));
+
+const canonicalPaths = ['/', ...projects.map(projectPath)];
+export const metadata = new Map([
+  [
+    'sitemap.xml',
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${canonicalPaths.map((path) => `  <url><loc>${site + path}</loc></url>`).join('\n')}\n</urlset>\n`,
+  ],
+  ['robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`],
+]);
+
+export async function formatPage(path, content) {
+  return format(content, { ...(await resolveConfig(path)), filepath: path });
 }
 
 if (process.argv.includes('--write')) {
@@ -248,4 +319,5 @@ if (process.argv.includes('--write')) {
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, await formatPage(path, content));
   }
+  for (const [path, content] of metadata) writeFileSync(path, content);
 }

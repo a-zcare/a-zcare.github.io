@@ -3,18 +3,39 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#08090D" />
     <meta
       name="description"
-      content="My portfolio of family safety products, business software, and client websites."
+      content="Building intelligent platforms, digital products and open-source tools for a connected world."
     />
-    <title>A-Z Ecosystem</title>
-    <link rel="alternate" hreflang="en" href="https://a-zcare.github.io/" />
-    <link rel="alternate" hreflang="lv" href="https://a-zcare.github.io/portfolio/lv/" />
-    <link rel="alternate" hreflang="ru" href="https://a-zcare.github.io/portfolio/ru/" />
+    <title>A-Z Portfolio · Independent Technology Development</title>
     <link rel="canonical" href="https://a-zcare.github.io/" />
+    <link rel="icon" href="/portfolio/assets/mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/portfolio/assets/geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/portfolio/assets/portfolio.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="A-Z Portfolio" />
+    <meta property="og:title" content="A-Z Portfolio · Independent Technology Development" />
+    <meta
+      property="og:description"
+      content="Building intelligent platforms, digital products and open-source tools for a connected world."
+    />
+    <meta property="og:url" content="https://a-zcare.github.io/" />
+    <meta property="og:image" content="https://a-zcare.github.io/portfolio/assets/social.png" />
+    <meta
+      property="og:image:alt"
+      content="A-Z Portfolio and its geometric ecosystem illustration"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <script>
-      const legacyCareAnchors = [
+      const legacy = [
         'audiences',
         'connect',
         'family',
@@ -38,242 +59,732 @@
         'watchValue',
         'watchWave',
       ];
-      if (legacyCareAnchors.includes(location.hash.slice(1))) {
-        location.replace('https://a-zcare.github.io/az-care-demo/' + location.hash);
-      }
+      if (legacy.includes(location.hash.slice(1)))
+        location.replace(
+          'https://a-zcare.github.io/az-care-demo/' + location.search + location.hash,
+        );
     </script>
+    <script src="/portfolio/assets/navigation.js" defer></script>
   </head>
   <body>
-    <a class="skip" href="#projects">Skip to projects</a>
-    <header class="top">
-      <div class="wrap top-inner">
-        <a class="brand" href="/" aria-label="A-Z Ecosystem">A-Z</a>
-        <nav class="navigation" aria-label="Site sections">
-          <a href="#projects">Projects</a>
-          <a href="#tools">Tools</a>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-layout">
+        <a class="brand" href="/" aria-label="A-Z Portfolio home"
+          ><img src="/portfolio/assets/mark.svg" width="36" height="36" alt="" /><span>A-Z</span></a
+        >
+        <nav class="desktop-nav" aria-label="Main">
+          <a href="/" aria-current="page">Home</a><a href="/#projects">Products &amp; Platforms</a
+          ><a href="/#tools">Open Source &amp; Tools</a><a href="/#about">About</a
+          ><a href="https://github.com/a-zcare"
+            >GitHub<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M4 12 12 4M5 4h7v7"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></a>
         </nav>
-        <nav class="languages" aria-label="Language">
-          <a href="/" lang="en" hreflang="en" aria-current="page">EN</a>
-          <a href="/portfolio/lv/" lang="lv" hreflang="lv">LV</a>
-          <a href="/portfolio/ru/" lang="ru" hreflang="ru">RU</a>
-        </nav>
+        <details class="mobile-menu">
+          <summary>
+            Menu<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path
+                d="M3 6h12M3 12h12"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </summary>
+          <nav aria-label="Main">
+            <a href="/">Home</a><a href="/#projects">Products &amp; Platforms</a
+            ><a href="/#tools">Open Source &amp; Tools</a><a href="/#about">About</a
+            ><a href="https://github.com/a-zcare"
+              >GitHub<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M4 12 12 4M5 4h7v7"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+            ></a>
+          </nav>
+        </details>
       </div>
     </header>
-    <main class="wrap">
-      <div class="intro">
-        <h1>A-Z Ecosystem</h1>
-        <p>My portfolio of family safety products, business software, and client websites.</p>
+
+    <main id="main" tabindex="-1">
+      <div class="shell hero">
+        <div class="hero-copy">
+          <p class="eyebrow">INDEPENDENT TECHNOLOGY DEVELOPMENT</p>
+          <h1>Technology without boundaries.</h1>
+          <p class="lead">
+            Building intelligent platforms, digital products and open-source tools for a connected
+            world.
+          </p>
+          <div class="actions">
+            <a href="#projects" class="button button-primary"
+              >Explore projects<svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 8h9m-4-4 4 4-4 4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+            ></a>
+            <a href="https://github.com/a-zcare" class="button"
+              >GitHub<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M4 12 12 4M5 4h7v7"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img
+            src="/portfolio/assets/ecosystem.svg"
+            alt=""
+            width="620"
+            height="560"
+            fetchpriority="high"
+          />
+        </div>
       </div>
-      <section id="projects" class="project-grid" aria-label="Projects" tabindex="-1">
-        <article class="project">
-          <img
-            class="project-image"
-            src="/portfolio/assets/showcase-care.webp"
-            width="1200"
-            height="682"
-            alt="Screenshot · A-Z Care"
-          />
-          <div class="project-body">
-            <h2>A-Z Care</h2>
-            <p>Interactive phone and watch simulations for family safety.</p>
-            <a
-              class="demo"
-              href="https://a-zcare.github.io/az-care-demo/"
-              aria-label="Open demo · A-Z Care"
-              >Open demo</a
-            >
-          </div>
-        </article>
-        <article class="project">
-          <img
-            class="project-image"
-            src="/portfolio/assets/showcase-platform.webp"
-            width="1200"
-            height="682"
-            alt="Screenshot · A-Z Platform"
-          />
-          <div class="project-body">
-            <h2>A-Z Platform</h2>
-            <p>
-              Manage customers, documents, tasks, and requests in one workspace with Document AI for
-              scans and PDFs.
-            </p>
-            <a
-              class="demo"
-              href="https://a-zcare.github.io/az-platform-demo/"
-              aria-label="Open demo · A-Z Platform"
-              >Open demo</a
-            >
-          </div>
-        </article>
-        <article class="project">
-          <img
-            class="project-image"
-            src="/portfolio/assets/showcase-taxsolutions-en.webp"
-            width="1200"
-            height="682"
-            loading="lazy"
-            alt="Screenshot · TaxSolutions"
-          />
-          <div class="project-body">
-            <h2>TaxSolutions</h2>
-            <p>A website for accounting services and tax advice.</p>
-            <a
-              class="demo"
-              href="https://a-zcare.github.io/taxsolutions/en/"
-              aria-label="Open demo · TaxSolutions"
-              >Open demo</a
-            >
-          </div>
-        </article>
-        <article class="project">
-          <img
-            class="project-image"
-            src="/portfolio/assets/showcase-flower-paradise.webp"
-            width="1200"
-            height="682"
-            loading="lazy"
-            alt="Screenshot · Flower Paradise"
-          />
-          <div class="project-body">
-            <h2>Flower Paradise</h2>
-            <p>A florist storefront with bouquets for every occasion.</p>
-            <a
-              class="demo"
-              href="https://a-zcare.github.io/FlowerParadise/"
-              aria-label="Open demo · Flower Paradise"
-              >Open demo</a
-            >
-          </div>
-        </article>
-        <article class="project">
-          <img
-            class="project-image"
-            src="/portfolio/assets/device-lab.png"
-            width="1200"
-            height="682"
-            loading="lazy"
-            alt="Screenshot · Device Lab"
-          />
-          <div class="project-body">
-            <h2>Device Lab</h2>
-            <p>Explore the A-Z Care devices and watch interface.</p>
-            <a
-              class="demo"
-              href="https://a-zcare.github.io/az-care-demo/device-lab.html"
-              aria-label="Open demo · Device Lab"
-              >Open demo</a
-            >
-          </div>
-        </article>
-        <article class="project">
-          <div class="intranet-illustration" aria-hidden="true">
-            <div class="intranet-preview">
-              <div class="preview-bar">Intranet</div>
-              <div class="preview-grid">
-                <div class="preview-panel">
-                  <strong>News and announcements</strong>
-                  <p>Office seed swap on Friday</p>
-                  <strong>Documents and search</strong>
-                  <p>Office garden guide.pdf</p>
-                </div>
-                <div class="preview-panel">
-                  <strong>Absence calendar</strong>
-                  <div class="preview-days">
-                    <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
-                  </div>
-                  <p>Mira Linden · Vacation · 8–10 June</p>
-                </div>
+      <section
+        class="project-section shell"
+        id="projects"
+        aria-labelledby="projects-heading"
+        tabindex="-1"
+      >
+        <span id="commercial" class="legacy-anchor" aria-hidden="true"></span
+        ><span id="clients" class="legacy-anchor" aria-hidden="true"></span
+        ><span id="enterprise" class="legacy-anchor" aria-hidden="true"></span
+        ><span id="research-projects" class="legacy-anchor" aria-hidden="true"></span>
+        <div class="section-heading"><h2 id="projects-heading">Products &amp; Platforms</h2></div>
+        <div class="project-grid grid-products">
+          <article class="project-card project-az-platform tone-blue">
+            <div class="card-copy">
+              <div class="project-category">
+                <span class="product-mark" aria-hidden="true">A–Z</span
+                ><span>Business platform</span>
+              </div>
+              <h3>A-Z Platform</h3>
+              <p class="card-description">
+                A modular workspace for customer records, document workflows, intranet content and
+                AI-assisted operations.
+              </p>
+              <p class="status">Public product walkthrough</p>
+              <div class="actions">
+                <a
+                  href="/projects/az-platform/"
+                  class="primary-link"
+                  aria-label="Project details · A-Z Platform"
+                  >Project details<svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8h9m-4-4 4 4-4 4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://a-zcare.github.io/az-platform-demo/"
+                  aria-label="Live Demo · A-Z Platform"
+                  >Live Demo<svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 12 12 4M5 4h7v7"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://github.com/a-zcare/az-platform-demo"
+                  aria-label="GitHub · A-Z Platform"
+                  >GitHub<svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 12 12 4M5 4h7v7"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
               </div>
             </div>
-          </div>
-          <div class="project-body">
-            <h2>Intranet</h2>
-            <p>An employee portal for company news, internal documents, contacts, and time off.</p>
-            <a class="demo case-link" href="/portfolio/intranet/">View case study</a>
-          </div>
-        </article>
+            <figure class="card-figure">
+              <img
+                src="/portfolio/assets/showcase-platform.webp"
+                alt="A-Z Platform dashboard with work queues and example records"
+                width="1200"
+                height="682"
+                srcset="
+                  /portfolio/assets/showcase-platform-640.webp  640w,
+                  /portfolio/assets/showcase-platform.webp     1200w
+                "
+                sizes="(max-width: 720px) 100vw, 65vw"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </article>
+          <article class="project-card project-az-care tone-mint">
+            <div class="card-copy">
+              <div class="project-category">
+                <span class="product-mark" aria-hidden="true"
+                  ><img src="/portfolio/assets/care-mark.svg" width="28" height="28" alt="" /></span
+                ><span>Family safety concept</span>
+              </div>
+              <h3>A-Z Care</h3>
+              <p class="card-description">
+                Explore how a phone and wearable could help families check in and respond to a
+                safety alert.
+              </p>
+              <p class="status">Interactive concept demo</p>
+              <div class="actions">
+                <a
+                  href="/projects/az-care/"
+                  class="primary-link"
+                  aria-label="Project details · A-Z Care"
+                  >Project details<svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8h9m-4-4 4 4-4 4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a href="https://a-zcare.github.io/az-care-demo/" aria-label="Live Demo · A-Z Care"
+                  >Live Demo<svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 12 12 4M5 4h7v7"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a href="https://a-zcare.github.io/az-care-demo/device-lab.html"
+                  >Device Lab<svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 12 12 4M5 4h7v7"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a href="https://github.com/a-zcare/az-care-demo" aria-label="GitHub · A-Z Care"
+                  >GitHub<svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 12 12 4M5 4h7v7"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+            <figure class="card-figure">
+              <img
+                src="/portfolio/assets/showcase-care.webp"
+                alt="Phone and wearable controls in the A-Z Care Device Lab"
+                width="1200"
+                height="682"
+                srcset="
+                  /portfolio/assets/showcase-care-640.webp  640w,
+                  /portfolio/assets/showcase-care.webp     1200w
+                "
+                sizes="(max-width: 720px) 100vw, 65vw"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </article>
+          <article class="project-card project-taxsolutions tone-sky">
+            <div class="card-copy">
+              <div class="project-category">
+                <span class="product-mark" aria-hidden="true"
+                  ><img src="/portfolio/assets/tax-mark.svg" width="28" height="28" alt="" /></span
+                ><span>Accounting services</span>
+              </div>
+              <h3>TaxSolutions</h3>
+              <p class="card-description">
+                An accounting services website concept with service information and consultation
+                scheduling flows.
+              </p>
+              <p class="status">Public concept demo</p>
+              <div class="actions">
+                <a
+                  href="/projects/taxsolutions/"
+                  class="primary-link"
+                  aria-label="Project details · TaxSolutions"
+                  >Project details<svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8h9m-4-4 4 4-4 4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://a-zcare.github.io/taxsolutions/en/"
+                  aria-label="Live Demo · TaxSolutions"
+                  >Live Demo<svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 12 12 4M5 4h7v7"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://github.com/a-zcare/taxsolutions"
+                  aria-label="GitHub · TaxSolutions"
+                  >GitHub<svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 12 12 4M5 4h7v7"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+            <figure class="card-figure">
+              <img
+                src="/portfolio/assets/showcase-taxsolutions-en.webp"
+                alt="English TaxSolutions demo with accounting services and consultation options"
+                width="1200"
+                height="682"
+                srcset="
+                  /portfolio/assets/showcase-taxsolutions-en-640.webp  640w,
+                  /portfolio/assets/showcase-taxsolutions-en.webp     1200w
+                "
+                sizes="(max-width: 720px) 100vw, 65vw"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </article>
+          <article class="project-card project-flower-paradise tone-rose">
+            <div class="card-copy">
+              <div class="project-category">
+                <span class="product-mark" aria-hidden="true"
+                  ><img
+                    src="/portfolio/assets/flower-mark.svg"
+                    width="28"
+                    height="28"
+                    alt="" /></span
+                ><span>Florist storefront</span>
+              </div>
+              <h3>Flower Paradise</h3>
+              <p class="card-description">
+                A florist storefront concept with seasonal collections, interactive bouquet options
+                and a simulated cart.
+              </p>
+              <p class="status">Public concept demo</p>
+              <div class="actions">
+                <a
+                  href="/projects/flower-paradise/"
+                  class="primary-link"
+                  aria-label="Project details · Flower Paradise"
+                  >Project details<svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8h9m-4-4 4 4-4 4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://a-zcare.github.io/FlowerParadise/"
+                  aria-label="Live Demo · Flower Paradise"
+                  >Live Demo<svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 12 12 4M5 4h7v7"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://github.com/a-zcare/FlowerParadise"
+                  aria-label="GitHub · Flower Paradise"
+                  >GitHub<svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 12 12 4M5 4h7v7"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+            <figure class="card-figure">
+              <img
+                src="/portfolio/assets/showcase-flower-paradise.webp"
+                alt="Flower Paradise storefront with seasonal bouquet photography"
+                width="1200"
+                height="682"
+                srcset="
+                  /portfolio/assets/showcase-flower-paradise-640.webp  640w,
+                  /portfolio/assets/showcase-flower-paradise.webp     1200w
+                "
+                sizes="(max-width: 720px) 100vw, 65vw"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </article>
+        </div>
       </section>
-      <section id="tools" class="tools" aria-labelledby="tools-title">
-        <h2 id="tools-title">Tools</h2>
-        <div class="tool-group">
-          <h3>Browser</h3>
-          <div class="tool-grid">
-            <article class="tool">
-              <h4>Top Deck</h4>
-              <p>A Chrome new tab with visual bookmarks and notes.</p>
-              <a
-                class="repo"
-                href="https://github.com/a-zcare/top-deck"
-                aria-label="View on GitHub · Top Deck"
-                >GitHub</a
-              >
-            </article>
-            <article class="tool">
-              <h4>Browser Bookmarks</h4>
-              <p>Illustrations for bookmark tiles on browser start pages.</p>
-            </article>
-          </div>
-        </div>
-        <div class="tool-group">
-          <h3>Artificial Intelligence</h3>
-          <div class="tool-grid">
-            <article class="tool">
-              <h4>AZ Agent Kit</h4>
-              <p>Reusable instructions and workflows for AI coding agents.</p>
-              <a
-                class="repo"
-                href="https://github.com/a-zcare/az-agent-kit-public"
-                aria-label="View on GitHub · AZ Agent Kit"
-                >GitHub</a
-              >
-            </article>
-            <article class="tool">
-              <h4>AZ Local AI</h4>
-              <p>Run models and AI tools locally for chat, document search, and creative work.</p>
-              <a
-                class="repo"
-                href="https://github.com/a-zcare/az-local-ai-public"
-                aria-label="View on GitHub · AZ Local AI"
-                >GitHub</a
-              >
-            </article>
-          </div>
-        </div>
-        <div class="tool-group">
-          <h3>Bots and Integrations</h3>
-          <div class="tool-grid">
-            <article class="tool">
-              <h4>Azella for Telegram</h4>
-              <p>
-                A Telegram bot for searching and organizing a personal catalog, with optional AI.
+      <section
+        class="project-section shell"
+        id="tools"
+        aria-labelledby="tools-heading"
+        tabindex="-1"
+      >
+        <span id="open-source" class="legacy-anchor" aria-hidden="true"></span
+        ><span id="ai-tools" class="legacy-anchor" aria-hidden="true"></span>
+        <div class="section-heading"><h2 id="tools-heading">Open Source &amp; Tools</h2></div>
+        <div class="project-grid grid-tools">
+          <article class="project-card project-az-ai-center tone-violet">
+            <div class="card-copy">
+              <div class="project-category">
+                <span class="product-mark" aria-hidden="true"
+                  ><img src="/portfolio/assets/ai-mark.svg" width="28" height="28" alt="" /></span
+                ><span>Local AI tooling</span>
+              </div>
+              <h3>AZ AI Center</h3>
+              <p class="card-description">
+                Launch coding agents, manage a persistent task queue and run optional local AI
+                services from one workspace.
               </p>
-              <a
-                class="repo"
-                href="https://github.com/a-zcare/azella-telegram"
-                aria-label="View on GitHub · Azella for Telegram"
-                >GitHub</a
-              >
-            </article>
-            <article class="tool">
-              <h4>Azella for Discord</h4>
-              <p>A Discord bot for private AI chat using a provider you configure.</p>
-            </article>
-            <article class="tool">
-              <h4>Mute Sync</h4>
-              <p>
-                Share a private Discord mute list with a group and track manual mute confirmations.
+              <p class="status">Published source and releases</p>
+              <div class="actions">
+                <a
+                  href="/projects/az-ai-center/"
+                  class="primary-link"
+                  aria-label="Project details · AZ AI Center"
+                  >Project details<svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8h9m-4-4 4 4-4 4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a href="https://github.com/a-zcare/az-local-ai" aria-label="GitHub · AZ AI Center"
+                  >GitHub<svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 12 12 4M5 4h7v7"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+            <figure class="card-figure">
+              <img
+                src="/portfolio/assets/ai-center.webp"
+                alt="AZ AI Center launcher in a test session with agent, service and queue controls"
+                width="644"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </article>
+          <article class="project-card project-chrome-tabdeck tone-amber">
+            <div class="card-copy">
+              <div class="project-category">
+                <span class="product-mark" aria-hidden="true"
+                  ><img
+                    src="/portfolio/assets/tabdeck-mark.png"
+                    width="28"
+                    height="28"
+                    alt="" /></span
+                ><span>Browser extension</span>
+              </div>
+              <h3>Chrome Tabdeck</h3>
+              <p class="card-description">
+                A Chrome new tab workspace for visual bookmarks, notes, search and calendar views.
               </p>
-              <a
-                class="repo"
-                href="https://github.com/a-zcare/mute-sync"
-                aria-label="View on GitHub · Mute Sync"
-                >GitHub</a
-              >
-            </article>
-          </div>
+              <p class="status">Published source and releases</p>
+              <div class="actions">
+                <a
+                  href="/projects/chrome-tabdeck/"
+                  class="primary-link"
+                  aria-label="Project details · Chrome Tabdeck"
+                  >Project details<svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8h9m-4-4 4 4-4 4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://github.com/a-zcare/chrome-tabdeck"
+                  aria-label="GitHub · Chrome Tabdeck"
+                  >GitHub<svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 12 12 4M5 4h7v7"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+            <figure class="card-figure">
+              <img
+                src="/portfolio/assets/tabdeck.webp"
+                alt="Top Deck workspace with bookmark tiles and workspace settings"
+                width="1200"
+                height="750"
+                srcset="
+                  /portfolio/assets/tabdeck-640.webp  640w,
+                  /portfolio/assets/tabdeck.webp     1200w
+                "
+                sizes="(max-width: 720px) 100vw, 65vw"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </article>
+          <article class="project-card project-azella tone-blue">
+            <div class="card-copy">
+              <div class="project-category">
+                <span class="product-mark" aria-hidden="true"
+                  ><img
+                    src="/portfolio/assets/azella-mark.webp"
+                    width="28"
+                    height="28"
+                    alt="" /></span
+                ><span>Messaging assistant</span>
+              </div>
+              <h3>Azella</h3>
+              <p class="card-description">
+                A Telegram and Discord assistant for personal catalogs and optional AI.
+              </p>
+              <p class="status">Published source</p>
+              <div class="actions">
+                <a
+                  href="/projects/azella/"
+                  class="primary-link"
+                  aria-label="Project details · Azella"
+                  >Project details<svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8h9m-4-4 4 4-4 4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a href="https://github.com/a-zcare/azella" aria-label="GitHub · Azella"
+                  >GitHub<svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 12 12 4M5 4h7v7"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+            <figure class="card-figure">
+              <img
+                src="/portfolio/assets/azella-concept.svg"
+                alt="Concept illustration of an Azella conversation and fictional catalog items"
+                width="1200"
+                height="700"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Concept illustration · fictional catalog</figcaption>
+            </figure>
+          </article>
+        </div>
+      </section>
+      <section class="shell about" id="about" aria-labelledby="about-heading" tabindex="-1">
+        <h2 id="about-heading">About A-Z</h2>
+        <div>
+          <p>
+            A-Z is an independent technology initiative building business platforms, digital product
+            concepts and open-source tools. This portfolio brings together public demos, project
+            notes and source repositories.
+          </p>
+          <a href="https://github.com/a-zcare" class="primary-link"
+            >A-Z on GitHub<svg
+              width="15"
+              height="15"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 12 12 4M5 4h7v7"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></a>
         </div>
       </section>
     </main>
+    <footer class="site-footer">
+      <div class="shell footer-layout">
+        <a class="brand" href="/" aria-label="A-Z Portfolio home"
+          ><img src="/portfolio/assets/mark.svg" width="32" height="32" alt="" /><span>A-Z</span></a
+        >
+        <a href="/#about">About</a>
+        <a href="https://github.com/a-zcare"
+          >GitHub<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M4 12 12 4M5 4h7v7"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+        ></a>
+      </div>
+    </footer>
   </body>
 </html>

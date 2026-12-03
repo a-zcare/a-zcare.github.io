@@ -3,22 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
     <link rel="canonical" href="https://a-zcare.github.io/az-care-demo/" />
+    <link rel="stylesheet" href="/portfolio/assets/portfolio.css" />
     <script>
-      if (location.hash) {
-        const target = new URL(document.querySelector('link[rel="canonical"]').href);
-        target.hash = location.hash;
-        location.replace(target);
-      }
+      const destination = new URL('https://a-zcare.github.io/az-care-demo/', location.origin);
+      destination.search = location.search;
+      destination.hash = location.hash;
+      location.replace(destination);
     </script>
-    <meta http-equiv="refresh" content="0; url=https://a-zcare.github.io/az-care-demo/" />
+    <noscript
+      ><meta http-equiv="refresh" content="0; url=https://a-zcare.github.io/az-care-demo/"
+    /></noscript>
     <title>A-Z Care</title>
   </head>
   <body>
-    <main>
+    <main class="shell redirect">
       <h1>A-Z Care</h1>
       <p><a href="https://a-zcare.github.io/az-care-demo/">Continue to A-Z Care</a></p>
-      <p><a href="/">A-Z Ecosystem</a></p>
     </main>
   </body>
 </html>

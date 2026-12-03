@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none">
+  <rect width="1200" height="700" fill="#121a29"/>
+  <path d="M85 100h1030M85 600h1030M142 62v576m916-576v576" stroke="#2d405e"/>
+  <rect x="193" y="145" width="814" height="410" rx="20" fill="#0e1521" stroke="#395070" stroke-width="2"/>
+  <path d="M193 225h814" stroke="#395070" stroke-width="2"/>
+  <circle cx="243" cy="185" r="18" fill="#243d63"/>
+  <path d="m233 191 6-13 6 13m-10-4h8m5-9h8l-8 13h8" stroke="#aecbfb" stroke-width="1.5"/>
+  <g font-family="system-ui,sans-serif">
+    <text x="281" y="193" fill="#f5f7fa" font-size="24" font-weight="650">Azella</text>
+    <rect x="451" y="266" width="500" height="63" rx="12" fill="#233656"/>
+    <text x="474" y="306" fill="#f5f7fa" font-size="24">Show my saved books and films.</text>
+    <rect x="244" y="356" width="520" height="142" rx="12" fill="#182538" stroke="#324d74"/>
+    <text x="269" y="395" fill="#a8c9ff" font-size="19" font-weight="650">Personal catalog</text>
+    <path d="M269 415h470" stroke="#3a5478"/>
+    <text x="269" y="451" fill="#f5f7fa" font-size="24">Fox Notebook</text>
+    <text x="522" y="451" fill="#f5f7fa" font-size="24">Clover in Space</text>
+    <text x="269" y="479" fill="#b3c0d5" font-size="17">Book</text>
+    <text x="522" y="479" fill="#b3c0d5" font-size="17">Film</text>
+  </g>
+</svg>
