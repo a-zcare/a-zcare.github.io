@@ -18,6 +18,21 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Scan tracked files and incoming commits
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          image="zricethezav/gitleaks:v8.30.1"
+          snapshot=$(mktemp -d)
+          git archive HEAD | tar -xf - -C "$snapshot"
+          docker run --rm -v "$snapshot:/repo:ro" "$image" dir --redact /repo
+          if git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo:ro" -w /repo "$image" git --redact --log-opts="${BASE_SHA}..HEAD" .
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -28,8 +43,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check formatting and regressions
+      - name: Check formatting, registry and generated output
         run: npm test
+
+      - name: Validate the generated build
+        run: |
+          npm run build:portfolio
+          git diff --exit-code
+
+      - name: Check public links
+        run: npm run check:links
 
   e2e:
     runs-on: ubuntu-24.04

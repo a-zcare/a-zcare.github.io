@@ -1,260 +1,284 @@
-export const sections = [
+// Public copy is curated here. The renderer reads only the fields it uses.
+// Never import private manifests, configuration, source files, or operational metadata.
+export const site = 'https://a-zcare.github.io';
+export const github = 'https://github.com/a-zcare';
+export const careDemo = site + '/az-care-demo/';
+export const intro =
+  'Building intelligent platforms, digital products and open-source tools for a connected world.';
+
+const demo = (path) => site + path;
+const repo = (name) => github + '/' + name;
+
+export const projects = [
   {
-    id: 'commercial',
-    title: ['Commercial Products', 'Komerciālie produkti', 'Коммерческие продукты'],
-    projects: [
+    id: 'az-platform',
+    slug: 'az-platform',
+    name: 'A-Z Platform',
+    group: 'products',
+    category: 'Business platform',
+    description:
+      'A modular workspace for customer records, document workflows, intranet content and AI-assisted operations.',
+    overview:
+      'A-Z Platform brings everyday operations into one workspace. The public walkthrough uses fictional examples to show how teams could move between customer records, work queues, approvals and internal information.',
+    status: 'Public product walkthrough',
+    development:
+      'The public walkthrough is a static mock-up with fictional records. The platform includes customer records, document workflows, an Intranet and background jobs. The standalone document service, Builder and the Intranet variants have separate integration work.',
+    color: 'blue',
+    logo: { text: 'A–Z' },
+    screenshots: [
       {
-        name: 'A-Z Care',
-        status: 'prototype',
-        stack: 'HTML · CSS · JavaScript',
-        description: [
-          'A family-safety concept with interactive phone and watch simulations.',
-          'Ģimenes drošības koncepts ar interaktīvām tālruņa un pulksteņa simulācijām.',
-          'Концепция семейной безопасности с интерактивными симуляциями телефона и часов.',
-        ],
-        problem: [
-          'Explore how a family could respond to an alert or suspicious message before relying on a real device.',
-          'Izpētīt, kā ģimene varētu reaģēt uz trauksmi vai aizdomīgu ziņu, pirms paļauties uz reālu ierīci.',
-          'Понять, как семья может отреагировать на сигнал тревоги или подозрительное сообщение, прежде чем полагаться на реальное устройство.',
-        ],
-        image: 'care.png',
-        demo: '/az-care-demo/',
+        file: 'showcase-platform.webp',
+        width: 1200,
+        height: 682,
+        small: 'showcase-platform-640.webp',
+        alt: 'A-Z Platform dashboard with work queues and example records',
+        caption: 'Public walkthrough with fictional data',
       },
-      {
-        name: 'A-Z Platform',
-        status: 'mvp',
-        stack: 'React · TypeScript · Node.js',
-        description: [
-          'A modular workspace for everyday business operations.',
-          'Modulāla darba vide ikdienas uzņēmējdarbības procesiem.',
-          'Модульная рабочая среда для повседневных бизнес-процессов.',
-        ],
-        problem: [
-          'Bring scattered records, tasks and approvals into a shared workflow.',
-          'Apvienot izkaisītus ierakstus, uzdevumus un apstiprinājumus kopīgā darba plūsmā.',
-          'Объединить разрозненные записи, задачи и согласования в общем рабочем процессе.',
-        ],
-        demo: '/az-platform-demo/',
-      },
+    ],
+    demo: demo('/az-platform-demo/'),
+    github: repo('az-platform-demo'),
+    stack: ['TypeScript', 'Node.js', 'React', 'SQLite', 'HTML and CSS demo'],
+    features: [
+      ['CRM and work queues', 'Track contacts, customer work and follow-up tasks.'],
+      [
+        'Documents and approvals',
+        'Organize documents and route reviews. The walkthrough also shows a simulated invoice review.',
+      ],
+      [
+        'Intranet',
+        'The platform includes news, a directory and an internal calendar. SharePoint and self-hosted variants are maintained separately.',
+      ],
+      [
+        'AI and automation',
+        'The platform supports local AI jobs and queue processing. The walkthrough shows a simulated queue summary.',
+      ],
     ],
   },
   {
-    id: 'clients',
-    title: ['Client Projects', 'Klientu projekti', 'Клиентские проекты'],
-    projects: [
+    id: 'az-care',
+    slug: 'az-care',
+    name: 'A-Z Care',
+    group: 'products',
+    category: 'Family safety concept',
+    description:
+      'Explore how a phone and wearable could help families check in and respond to a safety alert.',
+    overview:
+      'A-Z Care explores family check-ins across a mobile interface and a wearable. The Device Lab lets visitors try example journeys in the browser.',
+    status: 'Interactive concept demo',
+    development:
+      'Device Lab uses fictional people and simulated health, location and SOS actions. The demo runs in the browser.',
+    color: 'mint',
+    logo: { file: 'care-mark.svg' },
+    screenshots: [
       {
-        name: 'TaxSolutions',
-        status: 'workingConcept',
-        stack: 'Next.js · TypeScript',
-        description: [
-          'A concept for presenting tax and accounting services online.',
-          'Nodokļu un grāmatvedības pakalpojumu tiešsaistes prezentācijas koncepts.',
-          'Концепт сайта налоговых и бухгалтерских услуг.',
-        ],
-        problem: [
-          'Help people understand the services and find the right next step.',
-          'Palīdzēt cilvēkiem izprast pakalpojumus un izvēlēties nākamo soli.',
-          'Помочь посетителям разобраться в услугах и выбрать следующий шаг.',
-        ],
-        image: 'taxsolutions.png',
-        demo: [
-          'https://a-zcare.github.io/taxsolutions/en',
-          'https://a-zcare.github.io/taxsolutions/lv',
-          'https://a-zcare.github.io/taxsolutions/ru',
-        ],
+        file: 'showcase-care.webp',
+        width: 1200,
+        height: 682,
+        small: 'showcase-care-640.webp',
+        alt: 'Phone and wearable controls in the A-Z Care Device Lab',
+        caption: 'Device Lab with simulated device actions',
       },
       {
-        name: 'Flower Paradise',
-        status: 'concept',
-        stack: 'React · TypeScript · Vite',
-        description: [
-          'A florist storefront concept with bouquet collections and occasion-based browsing.',
-          'Ziedu veikala koncepts ar pušķu kolekcijām un izvēli pēc notikuma.',
-          'Концепт витрины цветочного магазина с коллекциями букетов и подбором по поводу.',
-        ],
-        problem: [
-          'Make it easier to find flowers suited to a particular occasion.',
-          'Atvieglot konkrētam notikumam piemērotu ziedu atrašanu.',
-          'Упростить поиск цветов для конкретного события.',
-        ],
-        image: 'flower-paradise.png',
-        demo: 'https://a-zcare.github.io/FlowerParadise/',
+        file: 'care-phone.webp',
+        width: 1200,
+        height: 682,
+        small: 'care-phone-640.webp',
+        alt: 'A-Z Care phone concept and companion watch interface',
+        caption: 'Public A-Z Care overview',
       },
+    ],
+    demo: careDemo,
+    github: repo('az-care-demo'),
+    links: [{ name: 'Device Lab', url: careDemo + 'device-lab.html' }],
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    features: [
+      [
+        'Mobile and wearable interfaces',
+        'Explore phone and watch screens for family safety and check-ins.',
+      ],
+      ['Device Lab', 'Try interactive device controls and simulated SOS and health journeys.'],
     ],
   },
   {
-    id: 'open-source',
-    title: ['Open Source', 'Atvērtais pirmkods', 'Открытый код'],
-    projects: [
+    id: 'taxsolutions',
+    slug: 'taxsolutions',
+    name: 'TaxSolutions',
+    group: 'products',
+    category: 'Accounting services',
+    description:
+      'An accounting services website concept with service information and consultation scheduling flows.',
+    overview:
+      'The site shows how a visitor can explore accounting services and find the next step for a consultation.',
+    status: 'Public concept demo',
+    development:
+      'The demo uses fictional details. Booking and contact forms display notices in place of sending submissions.',
+    color: 'sky',
+    logo: { file: 'tax-mark.svg' },
+    screenshots: [
       {
-        name: 'Top Deck',
-        status: 'workingCandidate',
-        stack: 'Chrome Manifest V3 · React · TypeScript',
-        description: [
-          'A Chrome new-tab extension for visual bookmarks and notes.',
-          'Chrome jaunās cilnes paplašinājums vizuālajām grāmatzīmēm un piezīmēm.',
-          'Расширение новой вкладки Chrome для визуальных закладок и заметок.',
-        ],
-        problem: [
-          'Keep frequently used links and quick notes within reach.',
-          'Turēt bieži lietotās saites un īsās piezīmes pa rokai.',
-          'Держать часто используемые ссылки и короткие заметки под рукой.',
-        ],
+        file: 'showcase-taxsolutions-en.webp',
+        width: 1200,
+        height: 682,
+        small: 'showcase-taxsolutions-en-640.webp',
+        alt: 'English TaxSolutions demo with accounting services and consultation options',
+        caption: 'Public English demo',
       },
-      {
-        name: 'az-agent-kit',
-        status: 'workingCandidate',
-        stack: 'Markdown · Python',
-        description: [
-          'Reusable instructions and workflows for AI-assisted engineering.',
-          'Atkārtoti izmantojamas instrukcijas un darba plūsmas inženierijai ar MI atbalstu.',
-          'Переиспользуемые инструкции и рабочие процессы для разработки с ИИ.',
-        ],
-        problem: [
-          'Carry review and delivery practices between projects without rebuilding them each time.',
-          'Pārnest pārbaudes un piegādes praksi starp projektiem, to ikreiz neizstrādājot no jauna.',
-          'Переносить практики ревью и поставки между проектами без их повторной настройки с нуля.',
-        ],
-      },
+    ],
+    demo: demo('/taxsolutions/en/'),
+    github: repo('taxsolutions'),
+    stack: ['Next.js static export', 'React', 'TypeScript'],
+    features: [
+      ['Service discovery', 'Browse accounting and tax service information.'],
+      [
+        'Scheduling and contact flows',
+        'See how a consultation request or contact action would begin.',
+      ],
     ],
   },
   {
-    id: 'ai-tools',
-    title: ['AI Tools', 'MI rīki', 'Инструменты ИИ'],
-    projects: [
+    id: 'flower-paradise',
+    slug: 'flower-paradise',
+    name: 'Flower Paradise',
+    group: 'products',
+    category: 'Florist storefront',
+    description:
+      'A florist storefront concept with seasonal collections, interactive bouquet options and a simulated cart.',
+    overview:
+      'The storefront lets visitors browse flowers, explore seasonal arrangements and try ordering flows with fictional products and prices.',
+    status: 'Public concept demo',
+    development:
+      'Cart, checkout and reservation flows are browser-local simulations. The demo uses fictional order data.',
+    color: 'rose',
+    logo: { file: 'flower-mark.svg' },
+    screenshots: [
       {
-        name: 'az-local-ai',
-        status: 'alpha',
-        stack: 'Python · Ollama',
-        description: [
-          'A toolkit for experimenting with local AI workflows.',
-          'Rīku komplekts eksperimentiem ar lokālām MI darba plūsmām.',
-          'Набор инструментов для экспериментов с локальными ИИ-процессами.',
-        ],
-        problem: [
-          'Evaluate local models on everyday tasks without a hosted model service.',
-          'Novērtēt lokālos modeļus ikdienas uzdevumos bez mitināta modeļu pakalpojuma.',
-          'Проверять локальные модели на повседневных задачах без облачного сервиса моделей.',
-        ],
+        file: 'showcase-flower-paradise.webp',
+        width: 1200,
+        height: 682,
+        small: 'showcase-flower-paradise-640.webp',
+        alt: 'Flower Paradise storefront with seasonal bouquet photography',
+        caption: 'Public storefront demo',
       },
-      {
-        name: 'Document AI',
-        status: 'privatePrototype',
-        stack: 'Python · Tesseract',
-        description: [
-          'A document-processing prototype for text extraction and review.',
-          'Dokumentu apstrādes prototips teksta izgūšanai un pārskatīšanai.',
-          'Прототип обработки документов для извлечения и проверки текста.',
-        ],
-        problem: [
-          'Reduce manual transcription when information arrives as scans or PDFs.',
-          'Mazināt manuālu pārrakstīšanu, ja informācija saņemta skenējumos vai PDF failos.',
-          'Сократить ручной ввод, когда информация поступает в сканах или PDF.',
-        ],
-      },
+    ],
+    demo: demo('/FlowerParadise/'),
+    github: repo('FlowerParadise'),
+    stack: ['HTML', 'CSS', 'JavaScript', 'Service worker'],
+    features: [
+      ['Seasonal storefront', 'Browse floral collections and individual arrangements.'],
+      [
+        'Interactive configurators',
+        'Explore bouquet and gift options before trying the simulated cart.',
+      ],
+      ['Ordering flow', 'Try checkout and reservation paths using demo data.'],
     ],
   },
   {
-    id: 'enterprise',
-    title: ['Enterprise Solutions', 'Uzņēmumu risinājumi', 'Корпоративные решения'],
-    projects: [
+    id: 'az-ai-center',
+    slug: 'az-ai-center',
+    name: 'AZ AI Center',
+    group: 'tools',
+    category: 'Local AI tooling',
+    description:
+      'Launch coding agents, manage a persistent task queue and run optional local AI services from one workspace.',
+    overview:
+      'AZ AI Center gives developers a single place to launch Claude Code or Codex in a project, manage queued tasks and opt into local models through Ollama.',
+    status: 'Published source and releases',
+    development:
+      'Public releases and setup documentation are available. Providers, models and optional services depend on the local setup.',
+    color: 'violet',
+    logo: { file: 'ai-mark.svg' },
+    screenshots: [
       {
-        name: 'Security Awareness',
-        status: 'workingPrivate',
-        stack: 'Next.js · TypeScript · H5P',
-        description: [
-          'A workplace security-awareness learning platform.',
-          'Darbinieku kiberdrošības izpratnes mācību platforma.',
-          'Платформа обучения сотрудников основам кибербезопасности.',
-        ],
-        problem: [
-          'Give teams a structured way to practise recognising suspicious messages.',
-          'Dot komandām strukturētu veidu, kā trenēties atpazīt aizdomīgus ziņojumus.',
-          'Дать командам структурированный способ тренироваться в распознавании подозрительных сообщений.',
-        ],
+        file: 'ai-center.webp',
+        width: 644,
+        height: 768,
+        alt: 'AZ AI Center launcher in a test session with agent, service and queue controls',
+        caption: 'Launcher with a public test fixture',
       },
+    ],
+    github: repo('az-local-ai'),
+    links: [{ name: 'AZ Agent Kit', url: repo('az-agent-kit') }],
+    stack: ['Python', 'Shell', 'tmux', 'Ollama'],
+    features: [
+      [
+        'Agent launcher',
+        'Choose a project and launch a configured agent with that project as context.',
+      ],
+      ['Persistent task queue', 'View task status and pause, resume or retry queue work.'],
+      [
+        'Agent Kit sources',
+        'Add Git-based skill catalogs pinned to a revision, or link a local catalog.',
+      ],
     ],
   },
   {
-    id: 'research',
-    title: [
-      'Research and Experiments',
-      'Pētniecība un eksperimenti',
-      'Исследования и эксперименты',
-    ],
-    projects: [
+    id: 'chrome-tabdeck',
+    slug: 'chrome-tabdeck',
+    name: 'Chrome Tabdeck',
+    group: 'tools',
+    category: 'Browser extension',
+    description:
+      'A Chrome new tab workspace for visual bookmarks, notes, search and calendar views.',
+    overview:
+      'Published as Top Deck, Chrome Tabdeck makes the new tab page a place to organize and retrieve links and notes.',
+    status: 'Published source and releases',
+    development:
+      'Public releases are available. Bookmark and Google Calendar integrations use optional permissions.',
+    color: 'amber',
+    logo: { file: 'tabdeck-mark.png' },
+    screenshots: [
       {
-        name: 'A-Z Care Device Lab',
-        status: 'simulation',
-        stack: 'HTML · CSS · JavaScript',
-        description: [
-          'A browser lab for exploring simulated phone and watch interactions.',
-          'Pārlūka laboratorija simulētu tālruņa un pulksteņa mijiedarbību izpētei.',
-          'Браузерная лаборатория симуляций взаимодействия телефона и часов.',
-        ],
-        problem: [
-          'Observe how device interfaces behave during a simulated SOS or loss of connectivity.',
-          'Novērot ierīču saskarņu darbību simulēta SOS vai savienojuma zuduma laikā.',
-          'Посмотреть, как ведут себя интерфейсы устройств при симуляции SOS или потере связи.',
-        ],
-        image: 'device-lab.png',
-        demo: '/az-care-demo/device-lab.html',
+        file: 'tabdeck.webp',
+        width: 1200,
+        height: 750,
+        small: 'tabdeck-640.webp',
+        alt: 'Top Deck workspace with bookmark tiles and workspace settings',
+        caption: 'Top Deck workspace in Chrome',
       },
+    ],
+    github: repo('chrome-tabdeck'),
+    stack: ['TypeScript', 'React', 'Chrome Manifest V3'],
+    features: [
+      ['Visual bookmarks', 'Organize links into groups and profiles.'],
+      ['Notes and search', 'Find tiles, Chrome bookmarks and notes from the workspace.'],
+      ['Calendar', 'View local events and optionally connect Google Calendar.'],
+    ],
+  },
+  {
+    id: 'azella',
+    slug: 'azella',
+    name: 'Azella',
+    group: 'tools',
+    category: 'Messaging assistant',
+    description: 'A Telegram and Discord assistant for personal catalogs and optional AI.',
+    overview:
+      'Azella helps save, organize and find books, films, recipes, places and other personal entries. Discord has a standalone assistant mode and can connect to Studio for shared catalog workflows.',
+    status: 'Published source',
+    development:
+      'Telegram and Discord ship as separate packages with a shared Core. Studio is optional. Mute Sync is a separate project and its integration is planned.',
+    color: 'blue',
+    logo: { file: 'azella-mark.webp' },
+    screenshots: [
+      {
+        file: 'azella-concept.svg',
+        width: 1200,
+        height: 700,
+        alt: 'Concept illustration of an Azella conversation and fictional catalog items',
+        caption: 'Concept illustration · fictional catalog',
+      },
+    ],
+    github: repo('azella'),
+    stack: ['Python', 'SQLite', 'PostgreSQL for Studio', 'Docker Compose'],
+    features: [
+      ['Telegram catalogs', 'Save and find films, books, recipes, places and other entries.'],
+      [
+        'Discord assistant',
+        'Use standalone commands and optional AI, or connect Studio and Core for catalog features.',
+      ],
+      [
+        'Shared Core and Studio',
+        'Core shares providers and catalog metadata. Studio supports configured linked accounts and queued delivery.',
+      ],
     ],
   },
 ];
-
-export const languages = ['en', 'lv', 'ru'];
-
-export const copy = {
-  title: ['Project portfolio', 'Projektu portfolio', 'Портфолио проектов'],
-  intro: [
-    'Explore software products, concept sites and experiments. Each project lists its current status and any available demo.',
-    'Iepazīstiet programmatūras produktus, konceptu vietnes un eksperimentus. Katram projektam norādīta tā pašreizējā stadija un pieejamā demonstrācija.',
-    'Программные продукты, концепт-сайты и эксперименты. Для каждого проекта указаны его текущий статус и доступное демо.',
-  ],
-  skip: ['Skip to projects', 'Pāriet pie projektiem', 'Перейти к проектам'],
-  categories: ['Project categories', 'Projektu kategorijas', 'Категории проектов'],
-  languages: ['Language', 'Valoda', 'Язык'],
-  system: ['System', 'Sistēmas', 'Системная'],
-  light: ['Light', 'Gaišā', 'Светлая'],
-  dark: ['Dark', 'Tumšā', 'Тёмная'],
-  theme: ['Theme', 'Motīvs', 'Тема'],
-  problem: ['Problem', 'Problēma', 'Задача'],
-  stack: ['Technologies', 'Tehnoloģijas', 'Технологии'],
-  demo: ['View demo', 'Skatīt demonstrāciju', 'Смотреть демо'],
-  details: ['Project details', 'Par projektu', 'О проекте'],
-  noDemo: [
-    'Public demo unavailable',
-    'Publiska demonstrācija nav pieejama',
-    'Публичное демо недоступно',
-  ],
-  screenshot: ['Screenshot', 'Ekrānattēls', 'Скриншот'],
-  status: {
-    prototype: [
-      'Prototype with public web simulation',
-      'Prototips ar publisku tīmekļa simulāciju',
-      'Прототип с публичной веб-симуляцией',
-    ],
-    mvp: ['Private MVP', 'Privāts MVP', 'Приватный MVP'],
-    workingConcept: [
-      'Working concept site',
-      'Darbojoša koncepta vietne',
-      'Работающий концепт-сайт',
-    ],
-    concept: ['Public concept demo', 'Publiska koncepta demonstrācija', 'Публичное концепт-демо'],
-    workingCandidate: [
-      'Working · Open source candidate',
-      'Darbojas · Atvērtā pirmkoda kandidāts',
-      'Работает · Кандидат в открытый код',
-    ],
-    alpha: ['Private alpha', 'Privāta alfa versija', 'Приватная альфа-версия'],
-    privatePrototype: ['Private prototype', 'Privāts prototips', 'Приватный прототип'],
-    workingPrivate: [
-      'Working private project',
-      'Darbojošs privāts projekts',
-      'Работающий приватный проект',
-    ],
-    simulation: ['Public web simulation', 'Publiska tīmekļa simulācija', 'Публичная веб-симуляция'],
-  },
-};

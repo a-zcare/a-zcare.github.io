@@ -1,53 +1,120 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
-import { formatPage, pages, redirects } from './build-portfolio.mjs';
-import { copy, languages, sections } from './portfolio-content.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { formatPage, metadata, pages, redirects } from './build-portfolio.mjs';
+import { projects, site } from './portfolio-content.mjs';
 
-const requiredSections = [
-  'commercial',
-  'clients',
-  'open-source',
-  'ai-tools',
-  'enterprise',
-  'research',
-];
+const publicFields = new Set([
+  'id',
+  'slug',
+  'name',
+  'group',
+  'category',
+  'description',
+  'overview',
+  'status',
+  'development',
+  'color',
+  'logo',
+  'screenshots',
+  'demo',
+  'github',
+  'links',
+  'stack',
+  'features',
+]);
+const repositories = new Set([
+  'az-platform-demo',
+  'az-care-demo',
+  'taxsolutions',
+  'FlowerParadise',
+  'az-local-ai',
+  'az-agent-kit',
+  'chrome-tabdeck',
+  'azella',
+]);
+const demoPaths = new Set([
+  '/az-care-demo/',
+  '/az-care-demo/device-lab.html',
+  '/az-platform-demo/',
+  '/taxsolutions/en/',
+  '/FlowerParadise/',
+]);
 
-assert.deepEqual(languages, ['en', 'lv', 'ru']);
 assert.deepEqual(
-  sections.map(({ id }) => id),
-  requiredSections,
+  projects.map(({ slug }) => slug),
+  [
+    'az-platform',
+    'az-care',
+    'taxsolutions',
+    'flower-paradise',
+    'az-ai-center',
+    'chrome-tabdeck',
+    'azella',
+  ],
 );
-assert.equal(redirects.size, 12);
+assert.equal(projects.filter(({ group }) => group === 'products').length, 4);
+assert.equal(projects.filter(({ group }) => group === 'tools').length, 3);
 
-function checkTranslations(values, label) {
-  assert.equal(values.length, languages.length, label);
+for (const project of projects) {
   assert(
-    values.every((value) => typeof value === 'string' && value.trim()),
-    label,
+    Object.keys(project).every((field) => publicFields.has(field)),
+    project.id,
   );
-}
-
-for (const [key, values] of Object.entries(copy)) {
-  if (key !== 'status') checkTranslations(values, key);
-}
-for (const [key, values] of Object.entries(copy.status)) checkTranslations(values, key);
-
-for (const section of sections) {
-  checkTranslations(section.title, section.id);
-  assert(section.projects.length, section.id);
-  for (const project of section.projects) {
-    assert(project.name.trim() && project.stack.trim(), section.id);
-    assert(Object.hasOwn(copy.status, project.status), project.name);
-    checkTranslations(project.description, project.name + ' description');
-    checkTranslations(project.problem, project.name + ' problem');
-    if (project.image) assert(existsSync('portfolio/assets/' + project.image), project.image);
-    if (Array.isArray(project.demo)) checkTranslations(project.demo, project.name + ' demo');
+  for (const [object, fields] of [
+    [project.logo, ['file', 'text']],
+    ...project.screenshots.map((shot) => [
+      shot,
+      ['file', 'width', 'height', 'small', 'alt', 'caption'],
+    ]),
+    ...(project.links ?? []).map((link) => [link, ['name', 'url']]),
+  ]) {
+    assert(
+      Object.keys(object).every((field) => fields.includes(field)),
+      project.id,
+    );
+  }
+  for (const url of [
+    project.demo,
+    project.github,
+    ...(project.links ?? []).map(({ url }) => url),
+  ].filter(Boolean)) {
+    const target = new URL(url);
+    assert(!target.search && !target.hash && !target.username && !target.password, project.id);
+    assert(
+      (target.origin === site && demoPaths.has(target.pathname)) ||
+        (target.origin === 'https://github.com' &&
+          target.pathname.startsWith('/a-zcare/') &&
+          repositories.has(target.pathname.slice(9))),
+      `Unexpected public URL for ${project.id}`,
+    );
+  }
+  assert(project.screenshots.length > 0 && project.features.length > 0 && project.stack.length > 0);
+  for (const asset of [
+    project.logo.file,
+    ...project.screenshots.flatMap(({ file, small }) => [file, small]),
+  ].filter(Boolean)) {
+    assert.match(asset, /^[a-z0-9][a-z0-9.-]+\.(?:png|webp|svg)$/);
+    assert(readFileSync(join('portfolio/assets', asset)).length > 0, asset);
+  }
+  for (const shot of project.screenshots) {
+    assert(Number.isInteger(shot.width) && shot.width > 0);
+    assert(Number.isInteger(shot.height) && shot.height > 0);
+    assert(shot.alt && shot.caption);
   }
 }
 
 for (const [file, content] of pages) {
-  assert.equal(readFileSync(file, 'utf8'), await formatPage(file, content), 'Regenerate ' + file);
+  const checked = readFileSync(file, 'utf8');
+  assert.equal(checked, await formatPage(file, content), 'Regenerate ' + file);
+  assert.match(checked, /<html lang="en">/);
+  if (!redirects.has(file)) {
+    assert.match(checked, /name="color-scheme" content="dark"/);
+    assert.match(checked, /property="og:image"/);
+  }
 }
-assert(existsSync('portfolio/assets/theme.js'));
-assert(existsSync('portfolio/assets/portfolio.css'));
-console.log('OK: 3 locales, 6 categories, 12 redirect documents, generated HTML and local assets');
+for (const [file, content] of metadata) assert.equal(readFileSync(file, 'utf8'), content);
+assert.deepEqual(readdirSync('projects').sort(), projects.map(({ slug }) => slug).sort());
+console.log(
+  `Verified 7 project pages, ${redirects.size} legacy redirects, registry allowlists, local assets and metadata.`,
+);
