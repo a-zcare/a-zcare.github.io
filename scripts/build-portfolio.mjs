@@ -1,9 +1,18 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { format, resolveConfig } from 'prettier';
 import { careDemo, github, intro, projects, site } from './portfolio-content.mjs';
 
 const assets = '/portfolio/assets/';
+// Content hashes in asset URLs make browsers fetch fresh styles and scripts after every change.
+const version = (file) =>
+  createHash('sha256')
+    .update(readFileSync(new URL('../portfolio/assets/' + file, import.meta.url)))
+    .digest('hex')
+    .slice(0, 10);
+const css = `${assets}portfolio.css?v=${version('portfolio.css')}`;
+const js = `${assets}navigation.js?v=${version('navigation.js')}`;
 const title = 'Portfolio';
 const groups = {
   products: {
@@ -87,7 +96,7 @@ function documentPage(path, pageTitle, description, main, script = '') {
   <link rel="canonical" href="${site + path}" />
   <link rel="icon" href="${assets}favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="${assets}geist.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="${assets}portfolio.css" />
+  <link rel="stylesheet" href="${css}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${title}" />
   <meta property="og:title" content="${escape(pageTitle)}" />
@@ -97,7 +106,7 @@ function documentPage(path, pageTitle, description, main, script = '') {
   <meta property="og:image:alt" content="Portfolio" />
   <meta name="twitter:card" content="summary_large_image" />
   ${script}
-  <script src="${assets}navigation.js" defer></script>
+  <script src="${js}" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -274,7 +283,7 @@ function redirectPage(target) {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
   <link rel="canonical" href="${care ? target : site + target.split('#')[0]}" />
-  <link rel="stylesheet" href="${assets}portfolio.css" />
+  <link rel="stylesheet" href="${css}" />
   <script>
     const destination = new URL(${JSON.stringify(target)}, location.origin);
     destination.search = location.search;
