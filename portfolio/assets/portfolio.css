@@ -213,7 +213,11 @@ img {
 
 /* Home */
 .hero {
-  padding: 120px 0 72px;
+  padding: 64px 0 16px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 5.5vw, 72px);
 }
 
 h1 {
@@ -226,7 +230,7 @@ h1 {
 
 .lead {
   max-width: 680px;
-  margin: 28px 0 0;
+  margin: 18px 0 0;
   font-size: clamp(18px, 2vw, 22px);
   color: var(--muted);
 }
@@ -426,22 +430,62 @@ h1 {
 
 /* Project page */
 .detail {
-  padding: 56px 0 96px;
+  padding: 28px 0 96px;
 }
 
+.detail h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -0.03em;
+}
+
+.detail .lead {
+  margin-top: 12px;
+  font-size: 18px;
+}
+
+/* Back to the section: a clear pill button at the top of every project page. */
 .back-link {
-  display: inline-block;
-  margin-bottom: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 9px 16px 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
   font-size: 14px;
-  color: var(--muted);
+  font-weight: 500;
+  color: var(--text);
+  box-shadow: 0 1px 2px rgb(17 17 19 / 0.06);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .back-link::before {
-  content: '← ';
+  content: '←';
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--hover);
+  font-size: 13px;
+  transition: transform 0.2s ease;
+}
+
+.back-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.back-link:hover::before {
+  transform: translateX(-2px);
 }
 
 .project-category {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   font-size: 13px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -455,7 +499,7 @@ h1 {
 }
 
 .detail .actions {
-  margin-top: 28px;
+  margin-top: 22px;
 }
 
 .button {
@@ -488,7 +532,7 @@ h1 {
 .gallery {
   display: grid;
   gap: 24px;
-  margin: 56px 0;
+  margin: 36px 0 56px;
 }
 
 .gallery-figure {
@@ -609,7 +653,7 @@ h1 {
   }
 
   .hero {
-    padding: 56px 0 32px;
+    padding: 40px 0 8px;
   }
 
   .about {

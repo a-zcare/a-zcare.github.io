@@ -225,7 +225,7 @@ function detail(project, previous, next) {
     `
   <main class="shell detail tone-${project.color}" id="main" tabindex="-1">
     <div class="detail-heading">
-      ${anchor(name, '/#' + id, 'back-link')}
+      ${anchor('Back to ' + name.toLowerCase(), '/#' + id, 'back-link')}
       <div class="project-category">${logo(project)}<span>${escape(project.category)}</span></div>
       <h1>${escape(project.name)}</h1>
       <p class="lead">${escape(project.description)}</p>
