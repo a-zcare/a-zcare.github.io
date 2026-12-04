@@ -81,15 +81,27 @@ test('home sections, project links and detail navigation match the registry', as
   await expect(page).toHaveURL(baseURL + paths[1]);
 });
 
-test('project rows stay readable from mobile to desktop', async ({ page }) => {
+test('wide screens show a large preview pane, smaller screens show images inline', async ({
+  page,
+}) => {
   for (const width of [320, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     const rows = await page.locator('.project-row article').all();
     const widths = await Promise.all(rows.map(async (row) => (await row.boundingBox()).width));
     for (const rowWidth of widths) expect(rowWidth).toBeCloseTo(widths[0], 0);
-    for (const preview of await page.locator('.row-preview').all()) {
-      if (await preview.isVisible()) await expect(preview).toHaveCSS('opacity', '0');
+    const pane = page.locator('.preview-pane');
+    if (width >= 1100) {
+      await expect(pane).toBeVisible();
+      await expect(page.locator('.row-preview').first()).toBeHidden();
+      await page.locator('#tools .project-row').first().hover();
+      await expect(pane.locator('img')).toHaveAttribute('src', /ai-center\.webp$/);
+      await expect(pane.locator('figcaption')).toContainText('AI Center');
+      expect((await pane.locator('img').boundingBox()).width).toBeGreaterThan(400);
+    } else {
+      await expect(pane).toBeHidden();
+      await expect(page.locator('.row-preview')).toHaveCount(projects.length);
+      await expect(page.locator('.row-preview').first()).toBeVisible();
     }
   }
 });

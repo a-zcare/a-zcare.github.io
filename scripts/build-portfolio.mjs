@@ -118,15 +118,11 @@ function logo() {
 }
 
 function screenshot(shot, { lead = false, card = false } = {}) {
-  const view = card && shot.card ? { ...shot, ...shot.card } : shot;
-  const sizes = card ? '(max-width: 360px) 84px, 112px' : '(max-width: 720px) 100vw, 1100px';
-  const srcset =
-    card && view.preview
-      ? ` srcset="${assets + view.preview} 320w, ${assets + view.file} ${view.width}w" sizes="${sizes}"`
-      : !card && view.small
-        ? ` srcset="${assets + view.small} 640w, ${assets + view.file} ${view.width}w" sizes="${sizes}"`
-        : '';
-  const image = `<img src="${assets + view.file}" alt="${escape(view.alt)}" width="${view.width}" height="${view.height}"${srcset} ${lead ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
+  const sizes = card ? '(max-width: 1099px) 100vw, 480px' : '(max-width: 720px) 100vw, 1100px';
+  const srcset = shot.small
+    ? ` srcset="${assets + shot.small} 640w, ${assets + shot.file} ${shot.width}w" sizes="${sizes}"`
+    : '';
+  const image = `<img src="${assets + shot.file}" alt="${escape(shot.alt)}" width="${shot.width}" height="${shot.height}"${srcset} ${lead ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
   return `<figure class="${card ? 'card-figure' : 'gallery-figure'}">${image}${!card ? `<figcaption>${escape(shot.caption)}</figcaption>` : ''}</figure>`;
 }
 
@@ -143,7 +139,7 @@ function projectLinks(project, card = false) {
       ),
     );
   for (const { name, url } of project.links ?? []) {
-    if (!card || name === 'Device Lab')
+    if (!card || name === 'Device Lab' || name === 'Releases')
       links.push(anchor(name, url, card ? '' : 'button', external));
   }
   if (project.github && (!card || project.id !== 'az-care'))
@@ -161,23 +157,24 @@ function projectLinks(project, card = false) {
 
 function card(project) {
   const shot = project.screenshots[0];
-  const meta = [project.category, ...project.stack.slice(0, 3)].map(escape).join(' · ');
-  return `<li class="project-row">
+  const stack = project.stack.slice(0, 3).map(escape).join(' · ');
+  const preview = assets + shot.file;
+  return `<li class="project-row" data-preview="${preview}" data-preview-alt="${escape(shot.alt)}" data-preview-caption="${escape(project.name + ' · ' + shot.caption)}">
     <article>
       <div class="row-main">
         <h3><a href="${projectPath(project)}" aria-label="Details · ${escape(project.name)}">${escape(project.name)}</a></h3>
         <p class="row-summary">${escape(project.summary)}</p>
-        <p class="row-meta">${meta}</p>
+        <p class="row-meta"><span class="tag">${escape(project.status)}</span><span>${escape(project.category)} · ${stack}</span></p>
       </div>
       ${projectLinks(project, true)}
-      ${shot.card ? `<div class="row-preview" aria-hidden="true">${screenshot(shot, { card: true })}</div>` : ''}
+      <div class="row-preview">${screenshot(shot, { card: true })}</div>
     </article>
   </li>`;
 }
 
 function section(group, { id, name, aliases }) {
   const items = projects.filter((project) => project.group === group);
-  return `<section class="project-section shell" id="${id}" aria-labelledby="${id}-heading" tabindex="-1">
+  return `<section class="project-section" id="${id}" aria-labelledby="${id}-heading" tabindex="-1">
     ${aliases.map((alias) => `<span id="${alias}" class="legacy-anchor" aria-hidden="true"></span>`).join('')}
     <h2 id="${id}-heading" class="section-title">${escape(name)} <span class="count">${items.length}</span></h2>
     <ul class="project-list" role="list">${items.map(card).join('')}</ul>
@@ -194,9 +191,19 @@ const home = documentPage(
       <h1>Portfolio</h1>
       <p class="lead">${intro}</p>
     </div>
-    ${Object.entries(groups)
-      .map(([group, settings]) => section(group, settings))
-      .join('')}
+    <div class="shell work">
+      <div class="work-list">
+        ${Object.entries(groups)
+          .map(([group, settings]) => section(group, settings))
+          .join('')}
+      </div>
+      <aside class="preview-pane" aria-hidden="true">
+        <figure>
+          <img src="${assets + projects[0].screenshots[0].file}" alt="" width="${projects[0].screenshots[0].width}" height="${projects[0].screenshots[0].height}" decoding="async" />
+          <figcaption>${escape(projects[0].name + ' · ' + projects[0].screenshots[0].caption)}</figcaption>
+        </figure>
+      </aside>
+    </div>
     <section class="shell about" id="about" aria-labelledby="about-heading" tabindex="-1">
       <h2 id="about-heading">About</h2>
       <div><p>Independent development of business platforms, product concepts and open-source tools. Public demos run in the browser with fictional data; source code is published where a project is open source.</p>
