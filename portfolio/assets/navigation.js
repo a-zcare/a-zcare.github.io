@@ -27,3 +27,26 @@ document.addEventListener('click', (event) => {
     document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
   }
 });
+
+// Wide screens: the sticky pane shows the full screenshot of the hovered or focused project.
+const pane = document.querySelector('.preview-pane');
+if (pane) {
+  const image = pane.querySelector('img');
+  const caption = pane.querySelector('figcaption');
+  const rows = [...document.querySelectorAll('.project-row[data-preview]')];
+  const show = (row) => {
+    if (row.classList.contains('is-active')) return;
+    rows.forEach((item) => item.classList.toggle('is-active', item === row));
+    caption.textContent = row.dataset.previewCaption;
+    if (image.getAttribute('src') === row.dataset.preview) return;
+    image.classList.add('is-loading');
+    image.onload = () => image.classList.remove('is-loading');
+    image.src = row.dataset.preview;
+  };
+  rows.forEach((row) => {
+    row.addEventListener('mouseenter', () => show(row));
+    row.addEventListener('focusin', () => show(row));
+    new Image().src = row.dataset.preview;
+  });
+  if (rows[0]) rows[0].classList.add('is-active');
+}

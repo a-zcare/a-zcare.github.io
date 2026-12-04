@@ -139,6 +139,7 @@ export const projects = [
       },
     ],
     github: repo('azella'),
+    links: [{ name: 'Releases', url: repo('azella') + '/releases' }],
     stack: ['Python', 'SQLite', 'PostgreSQL for Studio', 'Docker Compose'],
     features: [
       ['Telegram catalogs', 'Save and find films, books, recipes, places and other entries.'],
@@ -272,7 +273,10 @@ export const projects = [
       },
     ],
     github: repo('az-local-ai'),
-    links: [{ name: 'Agent Kit', url: repo('az-agent-kit') }],
+    links: [
+      { name: 'Releases', url: repo('az-local-ai') + '/releases' },
+      { name: 'Agent Kit', url: repo('az-agent-kit') },
+    ],
     stack: ['Python', 'Shell', 'tmux', 'Ollama'],
     features: [
       [
@@ -318,6 +322,7 @@ export const projects = [
       },
     ],
     github: repo('chrome-tabdeck'),
+    links: [{ name: 'Releases', url: repo('chrome-tabdeck') + '/releases' }],
     stack: ['TypeScript', 'React', 'Chrome Manifest V3'],
     features: [
       ['Visual bookmarks', 'Organize links into groups and profiles.'],

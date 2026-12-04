@@ -91,7 +91,7 @@ for (const project of projects) {
       (target.origin === site && demoPaths.has(target.pathname)) ||
         (target.origin === 'https://github.com' &&
           target.pathname.startsWith('/a-zcare/') &&
-          repositories.has(target.pathname.slice(9))),
+          repositories.has(target.pathname.slice(9).replace(/\/releases$/, ''))),
       `Unexpected public URL for ${project.id}`,
     );
   }
