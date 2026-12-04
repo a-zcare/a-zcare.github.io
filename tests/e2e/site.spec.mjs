@@ -51,7 +51,7 @@ test('home sections, project links and detail navigation match the registry', as
   await expect(page.locator('#projects article h3')).toHaveText(['Platform', 'Care', 'Azella']);
   await expect(page.locator('#clients article h3')).toHaveText(['TaxSolutions', 'Flower Paradise']);
   await expect(page.locator('#tools article h3')).toHaveText(['AI Center', 'Top Deck']);
-  await expect(page.locator('.project-row')).toHaveCount(projects.length);
+  await expect(page.locator('.project-card')).toHaveCount(projects.length);
   await expect(page.locator('main')).not.toContainText(/A-Z|AZ /);
   await expect(page.getByRole('link', { name: 'Device Lab' })).toHaveAttribute(
     'href',
@@ -81,28 +81,24 @@ test('home sections, project links and detail navigation match the registry', as
   await expect(page).toHaveURL(baseURL + paths[1]);
 });
 
-test('wide screens show a large preview pane, smaller screens show images inline', async ({
-  page,
-}) => {
+test('every project shows a full cover with the same 16:10 shape', async ({ page }) => {
   for (const width of [320, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    const rows = await page.locator('.project-row article').all();
-    const widths = await Promise.all(rows.map(async (row) => (await row.boundingBox()).width));
-    for (const rowWidth of widths) expect(rowWidth).toBeCloseTo(widths[0], 0);
-    const pane = page.locator('.preview-pane');
-    if (width >= 1100) {
-      await expect(pane).toBeVisible();
-      await expect(page.locator('.row-preview').first()).toBeHidden();
-      await page.locator('#tools .project-row').first().hover();
-      await expect(pane.locator('img')).toHaveAttribute('src', /ai-center\.webp$/);
-      await expect(pane.locator('figcaption')).toContainText('AI Center');
-      expect((await pane.locator('img').boundingBox()).width).toBeGreaterThan(400);
-    } else {
-      await expect(pane).toBeHidden();
-      await expect(page.locator('.row-preview')).toHaveCount(projects.length);
-      await expect(page.locator('.row-preview').first()).toBeVisible();
+    const covers = page.locator('.project-card .card-cover img');
+    await expect(covers).toHaveCount(projects.length);
+    for (const cover of await covers.all()) {
+      await cover.scrollIntoViewIfNeeded();
+      await expect.poll(() => cover.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+      const box = await cover.boundingBox();
+      expect(box.width / box.height).toBeCloseTo(1.6, 1);
+      expect(box.width).toBeGreaterThan(Math.min(width - 60, 400));
     }
+    const pairs = await page.locator('#clients .card-cover').all();
+    const [first, second] = await Promise.all(pairs.map((item) => item.boundingBox()));
+    expect(first.width).toBeCloseTo(second.width, 0);
+    if (width > 900) expect(first.y).toBeCloseTo(second.y, 0);
+    else expect(second.y).toBeGreaterThan(first.y + first.height);
   }
 });
 
