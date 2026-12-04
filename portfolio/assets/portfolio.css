@@ -14,13 +14,19 @@
   --line: #e7e7ea;
   --hover: #f5f5f6;
   --accent: #2b59c3;
-  --shell: 1200px;
+  --shell: 1480px;
+  --card: #ffffff;
+  --glow: rgb(43 89 195 / 0.1);
+  --grid-line: rgb(17 17 19 / 0.045);
   --radius: 10px;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
+    --card: #18181b;
+    --glow: rgb(143 176 255 / 0.12);
+    --grid-line: rgb(255 255 255 / 0.04);
     --bg: #111113;
     --text: #f4f4f5;
     --muted: #a1a1aa;
@@ -33,6 +39,9 @@
 }
 
 :root[data-theme='dark'] {
+  --card: #18181b;
+  --glow: rgb(143 176 255 / 0.12);
+  --grid-line: rgb(255 255 255 / 0.04);
   --bg: #111113;
   --text: #f4f4f5;
   --muted: #a1a1aa;
@@ -61,6 +70,7 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   background: var(--bg);
   color: var(--text);
@@ -71,6 +81,23 @@ body {
     'Segoe UI',
     sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Background: a soft accent glow over a fine grid that fades out down the page. */
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1100px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 60% at 15% 0%, var(--glow), transparent 70%),
+    radial-gradient(40% 50% at 90% 10%, var(--glow), transparent 70%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 48px 48px;
+  -webkit-mask-image: linear-gradient(#000 40%, transparent);
+  mask-image: linear-gradient(#000 40%, transparent);
 }
 
 a {
@@ -99,7 +126,7 @@ img {
 }
 
 .shell {
-  width: min(100% - 48px, var(--shell));
+  width: min(100% - clamp(32px, 6vw, 96px), var(--shell));
   margin-inline: auto;
 }
 
@@ -230,39 +257,53 @@ h1 {
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 56px 40px;
+  gap: clamp(20px, 2.5vw, 36px);
   margin: 32px 0 0;
   padding: 0;
   list-style: none;
 }
 
-/* An odd card count: the first card is featured across the full width. */
-.project-grid > .project-card:first-child:nth-last-child(odd) {
-  grid-column: 1 / -1;
-}
-
-.project-grid > .project-card:first-child:nth-last-child(odd) article {
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 48px;
-}
-
 .project-card article {
   position: relative;
-  display: grid;
-  gap: 24px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgb(17 17 19 / 0.04);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.project-card article:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  box-shadow: 0 24px 60px rgb(17 17 19 / 0.12);
+}
+
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 12px 8px;
+}
+
+.card-body .actions {
+  margin-top: auto;
+  padding-top: 18px;
 }
 
 .card-cover {
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--hover);
+  border-radius: 14px;
+  background: #141519;
   aspect-ratio: 16 / 10;
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
 }
 
 .card-cover img {
@@ -270,11 +311,6 @@ h1 {
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
-}
-
-.project-card article:hover .card-cover {
-  transform: translateY(-4px);
-  box-shadow: 0 24px 50px rgb(17 17 19 / 0.12);
 }
 
 .project-card article:hover .card-cover img {
@@ -336,7 +372,6 @@ h1 {
 }
 
 .project-card .actions {
-  margin-top: 16px;
   font-weight: 500;
 }
 
@@ -552,11 +587,6 @@ h1 {
 
 @media (max-width: 900px) {
   .project-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
-  }
-
-  .project-grid > .project-card:first-child:nth-last-child(odd) article {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }

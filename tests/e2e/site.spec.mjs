@@ -92,7 +92,7 @@ test('every project shows a full cover with the same 16:10 shape', async ({ page
       await expect.poll(() => cover.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
       const box = await cover.boundingBox();
       expect(box.width / box.height).toBeCloseTo(1.6, 1);
-      expect(box.width).toBeGreaterThan(Math.min(width - 60, 400));
+      expect(box.width).toBeGreaterThan(Math.min(width - 80, 400));
     }
     const pairs = await page.locator('#clients .card-cover').all();
     const [first, second] = await Promise.all(pairs.map((item) => item.boundingBox()));
