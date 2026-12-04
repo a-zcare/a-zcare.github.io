@@ -48,9 +48,9 @@ test('home sections, project links and detail navigation match the registry', as
   baseURL,
 }) => {
   await page.goto('/');
-  await expect(page.locator('#projects article h3')).toHaveText(['Platform', 'Care', 'Azella']);
+  await expect(page.locator('#projects article h3')).toHaveText(['Platform', 'Care']);
   await expect(page.locator('#clients article h3')).toHaveText(['TaxSolutions', 'Flower Paradise']);
-  await expect(page.locator('#tools article h3')).toHaveText(['AI Center', 'Top Deck']);
+  await expect(page.locator('#tools article h3')).toHaveText(['AI Center', 'Top Deck', 'Azella']);
   await expect(page.locator('.project-card')).toHaveCount(projects.length);
   await expect(page.locator('main')).not.toContainText(/A-Z|AZ /);
   await expect(page.getByRole('link', { name: 'Device Lab' })).toHaveAttribute(
