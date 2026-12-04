@@ -3,7 +3,8 @@
 export const site = 'https://a-zcare.github.io';
 export const github = 'https://github.com/a-zcare';
 export const careDemo = site + '/az-care-demo/';
-export const intro = 'Explore A-Z products, client demos and open-source tools.';
+export const intro =
+  'Product concepts, client work and open-source tools. Demos use fictional data; each project states its real status.';
 
 const demo = (path) => site + path;
 const repo = (name) => github + '/' + name;
@@ -12,14 +13,14 @@ export const projects = [
   {
     id: 'az-platform',
     slug: 'az-platform',
-    name: 'A-Z Platform',
+    name: 'Platform',
     summary: 'Customer records, document workflows and intranet tools in one workspace.',
     group: 'products',
     category: 'Business platform',
     description:
       'A modular workspace for customer records, document workflows, intranet content and AI-assisted operations.',
     overview:
-      'A-Z Platform brings everyday operations into one workspace. The public walkthrough uses fictional examples to show how teams could move between customer records, work queues, approvals and internal information.',
+      'Platform brings everyday operations into one workspace. The public walkthrough uses fictional examples to show how teams could move between customer records, work queues, approvals and internal information.',
     status: 'Public product walkthrough',
     development:
       'The public walkthrough is a static mock-up with fictional records. The platform includes customer records, document workflows, an Intranet and background jobs.',
@@ -38,7 +39,7 @@ export const projects = [
         width: 1200,
         height: 682,
         small: 'showcase-platform-640.webp',
-        alt: 'A-Z Platform dashboard with work queues and example records',
+        alt: 'Platform dashboard with work queues and example records',
         caption: 'Public walkthrough with fictional data',
       },
     ],
@@ -64,14 +65,14 @@ export const projects = [
   {
     id: 'az-care',
     slug: 'az-care',
-    name: 'A-Z Care',
+    name: 'Care',
     summary: 'Try family check-ins and safety alerts on a simulated phone and watch.',
     group: 'products',
     category: 'Family safety concept',
     description:
       'Explore how a phone and wearable could help families check in and respond to a safety alert.',
     overview:
-      'A-Z Care explores family check-ins across a mobile interface and a wearable. The Device Lab lets visitors try example journeys in the browser.',
+      'Care explores family check-ins across a mobile interface and a wearable. The Device Lab lets visitors try example journeys in the browser.',
     status: 'Interactive concept demo',
     development:
       'Device Lab uses fictional people and simulated health, location and SOS actions. The demo runs in the browser.',
@@ -89,7 +90,7 @@ export const projects = [
         width: 1200,
         height: 682,
         small: 'showcase-care-640.webp',
-        alt: 'Phone and wearable controls in the A-Z Care Device Lab',
+        alt: 'Phone and wearable controls in the Care Device Lab',
         caption: 'Device Lab with simulated device actions',
       },
       {
@@ -97,8 +98,8 @@ export const projects = [
         width: 1200,
         height: 682,
         small: 'care-phone-640.webp',
-        alt: 'A-Z Care phone concept and companion watch interface',
-        caption: 'Public A-Z Care overview',
+        alt: 'Care phone concept and companion watch interface',
+        caption: 'Public Care overview',
       },
     ],
     demo: careDemo,
@@ -241,14 +242,14 @@ export const projects = [
   {
     id: 'az-ai-center',
     slug: 'az-ai-center',
-    name: 'AZ AI Center',
+    name: 'AI Center',
     summary: 'Launch coding agents, queue tasks and manage optional local AI services.',
     group: 'tools',
     category: 'Local AI tooling',
     description:
       'Launch coding agents, manage a persistent task queue and run optional local AI services from one workspace.',
     overview:
-      'AZ AI Center launches Claude Code or Codex, manages the task queue and connects to optional local models through Ollama. AZ Agent Kit is a reusable catalog of workflow instructions that you can use on its own or select per project in AI Center.',
+      'AI Center launches Claude Code or Codex, manages the task queue and connects to optional local models through Ollama. Agent Kit is a reusable catalog of workflow instructions that you can use on its own or select per project in AI Center.',
     status: 'Published source and releases',
     development:
       'Public releases and setup documentation are available. Providers, models and optional services depend on the local setup.',
@@ -266,12 +267,12 @@ export const projects = [
         },
         width: 644,
         height: 768,
-        alt: 'AZ AI Center launcher in a test session with agent, service and queue controls',
+        alt: 'AI Center launcher in a test session with agent, service and queue controls',
         caption: 'Launcher with a public test fixture',
       },
     ],
     github: repo('az-local-ai'),
-    links: [{ name: 'AZ Agent Kit', url: repo('az-agent-kit') }],
+    links: [{ name: 'Agent Kit', url: repo('az-agent-kit') }],
     stack: ['Python', 'Shell', 'tmux', 'Ollama'],
     features: [
       [
@@ -288,14 +289,13 @@ export const projects = [
   {
     id: 'chrome-tabdeck',
     slug: 'chrome-tabdeck',
-    name: 'Chrome Tabdeck',
+    name: 'Top Deck',
     summary: 'A Chrome new tab workspace for bookmarks, notes and calendars.',
     group: 'tools',
     category: 'Browser extension',
     description:
       'A Chrome new tab workspace for visual bookmarks, notes, search and calendar views.',
-    overview:
-      'Published as Top Deck, Chrome Tabdeck makes the new tab page a place to organize and retrieve links and notes.',
+    overview: 'Top Deck makes the new tab page a place to organize and retrieve links and notes.',
     status: 'Published source and releases',
     development:
       'Public releases are available. Bookmark and Google Calendar integrations use optional permissions.',

@@ -120,7 +120,7 @@ for (const [file, content] of pages) {
   assert.equal(checked, await formatPage(file, content), 'Regenerate ' + file);
   assert.match(checked, /<html lang="en">/);
   if (!redirects.has(file)) {
-    assert.match(checked, /name="color-scheme" content="dark"/);
+    assert.match(checked, /name="color-scheme" content="light dark"/);
     assert.match(checked, /property="og:image"/);
   }
 }
