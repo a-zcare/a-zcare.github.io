@@ -3,15 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#08090D" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)" />
+    <script>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <meta
       name="description"
       content="A florist storefront concept with seasonal collections, interactive bouquet options and a simulated cart."
     />
-    <title>Flower Paradise · A-Z Portfolio</title>
+    <title>Flower Paradise · Portfolio</title>
     <link rel="canonical" href="https://a-zcare.github.io/projects/flower-paradise/" />
-    <link rel="icon" href="/portfolio/assets/mark.svg" type="image/svg+xml" />
+    <link rel="icon" href="/portfolio/assets/favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"
       href="/portfolio/assets/geist.woff2"
@@ -21,18 +28,15 @@
     />
     <link rel="stylesheet" href="/portfolio/assets/portfolio.css" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="A-Z Portfolio" />
-    <meta property="og:title" content="Flower Paradise · A-Z Portfolio" />
+    <meta property="og:site_name" content="Portfolio" />
+    <meta property="og:title" content="Flower Paradise · Portfolio" />
     <meta
       property="og:description"
       content="A florist storefront concept with seasonal collections, interactive bouquet options and a simulated cart."
     />
     <meta property="og:url" content="https://a-zcare.github.io/projects/flower-paradise/" />
     <meta property="og:image" content="https://a-zcare.github.io/portfolio/assets/social.png" />
-    <meta
-      property="og:image:alt"
-      content="A-Z Portfolio and its geometric ecosystem illustration"
-    />
+    <meta property="og:image:alt" content="Portfolio" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script src="/portfolio/assets/navigation.js" defer></script>
@@ -41,13 +45,10 @@
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="shell header-layout">
-        <a class="brand" href="/" aria-label="A-Z Portfolio home"
-          ><img src="/portfolio/assets/mark.svg" width="36" height="36" alt="" /><span>A-Z</span></a
-        >
-        <nav class="desktop-nav" aria-label="Main">
-          <a href="/">Home</a><a href="/#projects">A-Z Products</a
-          ><a href="/#clients">Client Projects</a><a href="/#tools">Open Source &amp; Tools</a
-          ><a href="/#about">About</a
+        <a class="wordmark" href="/">Portfolio</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/#projects">Products</a><a href="/#clients">Client concepts</a
+          ><a href="/#tools">Open source</a><a href="/#about">About</a
           ><a href="https://github.com/a-zcare"
             >GitHub<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path
@@ -59,44 +60,21 @@
               /></svg
           ></a>
         </nav>
-        <details class="mobile-menu">
-          <summary>
-            Menu<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path
-                d="M3 6h12M3 12h12"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-              />
-            </svg>
-          </summary>
-          <nav aria-label="Main">
-            <a href="/">Home</a><a href="/#projects">A-Z Products</a
-            ><a href="/#clients">Client Projects</a><a href="/#tools">Open Source &amp; Tools</a
-            ><a href="/#about">About</a
-            ><a href="https://github.com/a-zcare"
-              >GitHub<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path
-                  d="M4 12 12 4M5 4h7v7"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                /></svg
-            ></a>
-          </nav>
-        </details>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch colour theme"
+          data-theme-toggle
+        >
+          <span aria-hidden="true"></span>
+        </button>
       </div>
     </header>
 
     <main class="shell detail tone-rose" id="main" tabindex="-1">
       <div class="detail-heading">
-        <a href="/#clients" class="back-link">Client Projects</a>
-        <div class="project-category">
-          <span class="product-mark" aria-hidden="true"
-            ><img src="/portfolio/assets/flower-mark.svg" width="28" height="28" alt="" /></span
-          ><span>Florist storefront</span>
-        </div>
+        <a href="/#clients" class="back-link">Client concepts</a>
+        <div class="project-category"><span>Florist storefront</span></div>
         <h1>Flower Paradise</h1>
         <p class="lead">
           A florist storefront concept with seasonal collections, interactive bouquet options and a
@@ -108,7 +86,7 @@
             href="https://a-zcare.github.io/FlowerParadise/"
             class="button button-primary"
             aria-label="Live Demo · Flower Paradise"
-            >Live Demo<svg
+            >Live demo<svg
               width="15"
               height="15"
               viewBox="0 0 16 16"
@@ -126,7 +104,7 @@
             href="https://github.com/a-zcare/FlowerParadise"
             class="button"
             aria-label="GitHub · Flower Paradise"
-            >GitHub<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            >Source<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path
                 d="M4 12 12 4M5 4h7v7"
                 stroke="currentColor"
@@ -200,7 +178,7 @@
       <nav class="project-nav" aria-label="Project navigation">
         <a href="/projects/taxsolutions/"><span>Previous project</span>TaxSolutions</a>
         <a href="/projects/az-ai-center/"
-          ><span>Next project</span>AZ AI Center<svg
+          ><span>Next project</span>AI Center<svg
             width="16"
             height="16"
             viewBox="0 0 16 16"
@@ -219,10 +197,7 @@
     </main>
     <footer class="site-footer">
       <div class="shell footer-layout">
-        <a class="brand" href="/" aria-label="A-Z Portfolio home"
-          ><img src="/portfolio/assets/mark.svg" width="32" height="32" alt="" /><span>A-Z</span></a
-        >
-        <a href="/#about">About</a>
+        <span>Portfolio</span>
         <a href="https://github.com/a-zcare"
           >GitHub<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path

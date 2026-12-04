@@ -3,15 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#08090D" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)" />
+    <script>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <meta
       name="description"
       content="Launch coding agents, manage a persistent task queue and run optional local AI services from one workspace."
     />
-    <title>AZ AI Center · A-Z Portfolio</title>
+    <title>AI Center · Portfolio</title>
     <link rel="canonical" href="https://a-zcare.github.io/projects/az-ai-center/" />
-    <link rel="icon" href="/portfolio/assets/mark.svg" type="image/svg+xml" />
+    <link rel="icon" href="/portfolio/assets/favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"
       href="/portfolio/assets/geist.woff2"
@@ -21,18 +28,15 @@
     />
     <link rel="stylesheet" href="/portfolio/assets/portfolio.css" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="A-Z Portfolio" />
-    <meta property="og:title" content="AZ AI Center · A-Z Portfolio" />
+    <meta property="og:site_name" content="Portfolio" />
+    <meta property="og:title" content="AI Center · Portfolio" />
     <meta
       property="og:description"
       content="Launch coding agents, manage a persistent task queue and run optional local AI services from one workspace."
     />
     <meta property="og:url" content="https://a-zcare.github.io/projects/az-ai-center/" />
     <meta property="og:image" content="https://a-zcare.github.io/portfolio/assets/social.png" />
-    <meta
-      property="og:image:alt"
-      content="A-Z Portfolio and its geometric ecosystem illustration"
-    />
+    <meta property="og:image:alt" content="Portfolio" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script src="/portfolio/assets/navigation.js" defer></script>
@@ -41,13 +45,10 @@
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="shell header-layout">
-        <a class="brand" href="/" aria-label="A-Z Portfolio home"
-          ><img src="/portfolio/assets/mark.svg" width="36" height="36" alt="" /><span>A-Z</span></a
-        >
-        <nav class="desktop-nav" aria-label="Main">
-          <a href="/">Home</a><a href="/#projects">A-Z Products</a
-          ><a href="/#clients">Client Projects</a><a href="/#tools">Open Source &amp; Tools</a
-          ><a href="/#about">About</a
+        <a class="wordmark" href="/">Portfolio</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/#projects">Products</a><a href="/#clients">Client concepts</a
+          ><a href="/#tools">Open source</a><a href="/#about">About</a
           ><a href="https://github.com/a-zcare"
             >GitHub<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path
@@ -59,45 +60,22 @@
               /></svg
           ></a>
         </nav>
-        <details class="mobile-menu">
-          <summary>
-            Menu<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path
-                d="M3 6h12M3 12h12"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-              />
-            </svg>
-          </summary>
-          <nav aria-label="Main">
-            <a href="/">Home</a><a href="/#projects">A-Z Products</a
-            ><a href="/#clients">Client Projects</a><a href="/#tools">Open Source &amp; Tools</a
-            ><a href="/#about">About</a
-            ><a href="https://github.com/a-zcare"
-              >GitHub<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path
-                  d="M4 12 12 4M5 4h7v7"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                /></svg
-            ></a>
-          </nav>
-        </details>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch colour theme"
+          data-theme-toggle
+        >
+          <span aria-hidden="true"></span>
+        </button>
       </div>
     </header>
 
     <main class="shell detail tone-violet" id="main" tabindex="-1">
       <div class="detail-heading">
-        <a href="/#tools" class="back-link">Open Source &amp; Tools</a>
-        <div class="project-category">
-          <span class="product-mark" aria-hidden="true"
-            ><img src="/portfolio/assets/ai-mark.svg" width="28" height="28" alt="" /></span
-          ><span>Local AI tooling</span>
-        </div>
-        <h1>AZ AI Center</h1>
+        <a href="/#tools" class="back-link">Open source</a>
+        <div class="project-category"><span>Local AI tooling</span></div>
+        <h1>AI Center</h1>
         <p class="lead">
           Launch coding agents, manage a persistent task queue and run optional local AI services
           from one workspace.
@@ -105,7 +83,7 @@
         <p class="status">Published source and releases</p>
         <div class="actions">
           <a href="https://github.com/a-zcare/az-agent-kit" class="button"
-            >AZ Agent Kit<svg
+            >Agent Kit<svg
               width="15"
               height="15"
               viewBox="0 0 16 16"
@@ -122,8 +100,8 @@
           ><a
             href="https://github.com/a-zcare/az-local-ai"
             class="button"
-            aria-label="GitHub · AZ AI Center"
-            >GitHub<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            aria-label="GitHub · AI Center"
+            >Source<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path
                 d="M4 12 12 4M5 4h7v7"
                 stroke="currentColor"
@@ -138,7 +116,7 @@
         <figure class="gallery-figure">
           <img
             src="/portfolio/assets/ai-center.webp"
-            alt="AZ AI Center launcher in a test session with agent, service and queue controls"
+            alt="AI Center launcher in a test session with agent, service and queue controls"
             width="644"
             height="768"
             fetchpriority="high"
@@ -151,9 +129,9 @@
         <section>
           <h2>Overview</h2>
           <p>
-            AZ AI Center launches Claude Code or Codex, manages the task queue and connects to
-            optional local models through Ollama. AZ Agent Kit is a reusable catalog of workflow
-            instructions that you can use on its own or select per project in AI Center.
+            AI Center launches Claude Code or Codex, manages the task queue and connects to optional
+            local models through Ollama. Agent Kit is a reusable catalog of workflow instructions
+            that you can use on its own or select per project in AI Center.
           </p>
         </section>
         <section>
@@ -196,7 +174,7 @@
       <nav class="project-nav" aria-label="Project navigation">
         <a href="/projects/flower-paradise/"><span>Previous project</span>Flower Paradise</a>
         <a href="/projects/chrome-tabdeck/"
-          ><span>Next project</span>Chrome Tabdeck<svg
+          ><span>Next project</span>Top Deck<svg
             width="16"
             height="16"
             viewBox="0 0 16 16"
@@ -215,10 +193,7 @@
     </main>
     <footer class="site-footer">
       <div class="shell footer-layout">
-        <a class="brand" href="/" aria-label="A-Z Portfolio home"
-          ><img src="/portfolio/assets/mark.svg" width="32" height="32" alt="" /><span>A-Z</span></a
-        >
-        <a href="/#about">About</a>
+        <span>Portfolio</span>
         <a href="https://github.com/a-zcare"
           >GitHub<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path

@@ -25,12 +25,12 @@ for (const viewport of viewports) {
         });
         expect((await page.goto(path)).ok()).toBe(true);
         await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-        await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
-        await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(8, 9, 13)');
+        await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
+        await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-          index ? projects[index - 1].name : 'A-Z Projects',
+          index ? projects[index - 1].name : 'Portfolio',
         );
-        for (const image of await page.locator('main img').all()) {
+        for (const image of await page.locator('main img:visible').all()) {
           await image.scrollIntoViewIfNeeded();
           await expect.poll(() => image.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
         }
@@ -48,15 +48,11 @@ test('home sections, project links and detail navigation match the registry', as
   baseURL,
 }) => {
   await page.goto('/');
-  await expect(page.locator('#projects article h3')).toHaveText([
-    'A-Z Platform',
-    'A-Z Care',
-    'Azella',
-  ]);
+  await expect(page.locator('#projects article h3')).toHaveText(['Platform', 'Care', 'Azella']);
   await expect(page.locator('#clients article h3')).toHaveText(['TaxSolutions', 'Flower Paradise']);
-  await expect(page.locator('#tools article h3')).toHaveText(['AZ AI Center', 'Chrome Tabdeck']);
-  await expect(page.locator('.project-card .card-figure img')).toHaveCount(6);
-  await expect(page.locator('.project-card img[src$="azella-concept.svg"]')).toHaveCount(0);
+  await expect(page.locator('#tools article h3')).toHaveText(['AI Center', 'Top Deck']);
+  await expect(page.locator('.project-row')).toHaveCount(projects.length);
+  await expect(page.locator('main')).not.toContainText(/A-Z|AZ /);
   await expect(page.getByRole('link', { name: 'Device Lab' })).toHaveAttribute(
     'href',
     careDemo + 'device-lab.html',
@@ -85,53 +81,47 @@ test('home sections, project links and detail navigation match the registry', as
   await expect(page).toHaveURL(baseURL + paths[1]);
 });
 
-test('client cards pair on desktop and stack with compact previews on mobile', async ({ page }) => {
-  for (const width of [320, 768, 1280]) {
+test('project rows stay readable from mobile to desktop', async ({ page }) => {
+  for (const width of [320, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    const [tax, flower] = await page.locator('#clients article').all();
-    const [first, second] = await Promise.all([tax.boundingBox(), flower.boundingBox()]);
-    expect(first.width).toBeCloseTo(second.width, 0);
-    if (width > 320) {
-      expect(first.y).toBe(second.y);
-      expect(first.height).toBe(second.height);
-      expect(second.x).toBeGreaterThan(first.x + first.width);
-    } else {
-      expect(first.x).toBe(second.x);
-      expect(second.y).toBeGreaterThan(first.y + first.height);
-      for (const actions of await page.locator('.project-card .actions').all()) {
-        await expect(actions).toHaveCSS('height', '45px');
-      }
-    }
-    for (const image of await page.locator('.card-figure img').all()) {
-      const bounds = await image.boundingBox();
-      expect(bounds.width).toBeLessThanOrEqual(112);
-      expect(bounds.height).toBeLessThanOrEqual(63);
+    const rows = await page.locator('.project-row article').all();
+    const widths = await Promise.all(rows.map(async (row) => (await row.boundingBox()).width));
+    for (const rowWidth of widths) expect(rowWidth).toBeCloseTo(widths[0], 0);
+    for (const preview of await page.locator('.row-preview').all()) {
+      if (await preview.isVisible()) await expect(preview).toHaveCSS('opacity', '0');
     }
   }
 });
 
-test('mobile menu and skip link work with a keyboard', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test('theme follows the system and the toggle remembers the choice', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  const body = page.locator('body');
+  const toggle = page.getByRole('button', { name: 'Switch colour theme' });
+  await expect(body).toHaveCSS('background-color', 'rgb(17, 17, 19)');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await toggle.click();
+  await expect(body).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await page.goto('/projects/az-care/');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+});
+
+test('skip link and section links work with a keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
-  const menu = page.locator('.mobile-menu summary');
-  await menu.focus();
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
-  await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Home', exact: true })).toBeFocused();
-  await page.keyboard.press('Escape');
-  await expect(menu).toBeFocused();
-  await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden();
-  await page.keyboard.press('Enter');
-  await page.getByRole('link', { name: 'Client Projects', exact: true }).press('Enter');
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  await nav.getByRole('link', { name: 'Client concepts', exact: true }).press('Enter');
   await expect(page).toHaveURL(/#clients$/);
   await expect(page.locator('#clients')).toBeFocused();
-  await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(nav.getByRole('link', { name: /GitHub/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Switch colour theme' })).toBeVisible();
 });
 
 test('internal links, metadata and anchors resolve', async ({ page, request, baseURL }) => {

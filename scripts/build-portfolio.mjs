@@ -4,15 +4,15 @@ import { format, resolveConfig } from 'prettier';
 import { careDemo, github, intro, projects, site } from './portfolio-content.mjs';
 
 const assets = '/portfolio/assets/';
-const title = 'A-Z Portfolio';
+const title = 'Portfolio';
 const groups = {
   products: {
     id: 'projects',
-    name: 'A-Z Products',
+    name: 'Products',
     aliases: ['commercial', 'enterprise', 'research-projects'],
   },
-  clients: { id: 'clients', name: 'Client Projects', aliases: [] },
-  tools: { id: 'tools', name: 'Open Source & Tools', aliases: ['open-source', 'ai-tools'] },
+  clients: { id: 'clients', name: 'Client concepts', aliases: [] },
+  tools: { id: 'tools', name: 'Open source', aliases: ['open-source', 'ai-tools'] },
 };
 export const legacyCareAnchors = [
   'audiences',
@@ -57,19 +57,17 @@ function anchor(name, url, className = '', icon = '', label = '') {
 
 function navigation(home) {
   const links = [
-    ['Home', '/'],
     ...Object.values(groups).map(({ id, name }) => [name, '/#' + id]),
     ['About', '/#about'],
     ['GitHub', github],
   ];
+  const themeButton =
+    '<button class="theme-toggle" type="button" aria-label="Switch colour theme" data-theme-toggle><span aria-hidden="true"></span></button>';
   return `<header class="site-header">
     <div class="shell header-layout">
-      <a class="brand" href="/" aria-label="A-Z Portfolio home"><img src="${assets}mark.svg" width="36" height="36" alt="" /><span>A-Z</span></a>
-      <nav class="desktop-nav" aria-label="Main">${links.map(([name, url]) => (name === 'Home' && home ? '<a href="/" aria-current="page">Home</a>' : anchor(name, url, '', name === 'GitHub' ? external : ''))).join('')}</nav>
-      <details class="mobile-menu">
-        <summary>Menu<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 6h12M3 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
-        <nav aria-label="Main">${links.map(([name, url]) => anchor(name, url, '', name === 'GitHub' ? external : '')).join('')}</nav>
-      </details>
+      <a class="wordmark" href="/"${home ? ' aria-current="page"' : ''}>Portfolio</a>
+      <nav class="site-nav" aria-label="Main">${links.map(([name, url]) => anchor(name, url, '', name === 'GitHub' ? external : '')).join('')}</nav>
+      ${themeButton}
     </div>
   </header>`;
 }
@@ -80,12 +78,14 @@ function documentPage(path, pageTitle, description, main, script = '') {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#08090D" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)" />
+  <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <meta name="description" content="${escape(description)}" />
   <title>${escape(pageTitle)}</title>
   <link rel="canonical" href="${site + path}" />
-  <link rel="icon" href="${assets}mark.svg" type="image/svg+xml" />
+  <link rel="icon" href="${assets}favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="${assets}geist.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="${assets}portfolio.css" />
   <meta property="og:type" content="website" />
@@ -94,7 +94,7 @@ function documentPage(path, pageTitle, description, main, script = '') {
   <meta property="og:description" content="${escape(description)}" />
   <meta property="og:url" content="${site + path}" />
   <meta property="og:image" content="${site + assets}social.png" />
-  <meta property="og:image:alt" content="A-Z Portfolio and its geometric ecosystem illustration" />
+  <meta property="og:image:alt" content="Portfolio" />
   <meta name="twitter:card" content="summary_large_image" />
   ${script}
   <script src="${assets}navigation.js" defer></script>
@@ -105,8 +105,7 @@ function documentPage(path, pageTitle, description, main, script = '') {
   ${main}
   <footer class="site-footer">
     <div class="shell footer-layout">
-      <a class="brand" href="/" aria-label="A-Z Portfolio home"><img src="${assets}mark.svg" width="32" height="32" alt="" /><span>A-Z</span></a>
-      ${anchor('About', '/#about')}
+      <span>Portfolio</span>
       ${anchor('GitHub', github, '', external)}
     </div>
   </footer>
@@ -114,11 +113,8 @@ function documentPage(path, pageTitle, description, main, script = '') {
 </html>`;
 }
 
-function logo({ logo }) {
-  const content = logo.file
-    ? `<img src="${assets + logo.file}" width="28" height="28" alt="" />`
-    : escape(logo.text);
-  return `<span class="product-mark" aria-hidden="true">${content}</span>`;
+function logo() {
+  return '';
 }
 
 function screenshot(shot, { lead = false, card = false } = {}) {
@@ -136,14 +132,10 @@ function screenshot(shot, { lead = false, card = false } = {}) {
 
 function projectLinks(project, card = false) {
   const links = [];
-  if (card)
-    links.push(
-      anchor('Details', projectPath(project), 'primary-link', arrow, `Details · ${project.name}`),
-    );
   if (project.demo)
     links.push(
       anchor(
-        'Live Demo',
+        card ? 'Demo' : 'Live demo',
         project.demo,
         card ? '' : 'button button-primary',
         external,
@@ -156,56 +148,59 @@ function projectLinks(project, card = false) {
   }
   if (project.github && (!card || project.id !== 'az-care'))
     links.push(
-      anchor('GitHub', project.github, card ? '' : 'button', external, `GitHub · ${project.name}`),
+      anchor(
+        card ? 'Code' : 'Source',
+        project.github,
+        card ? '' : 'button',
+        external,
+        `GitHub · ${project.name}`,
+      ),
     );
   return `<div class="actions">${links.join('')}</div>`;
 }
 
 function card(project) {
   const shot = project.screenshots[0];
-  return `<article class="project-card tone-${project.color}">
-    <div class="card-copy">
-      <div class="project-category">${logo(project)}<span>${escape(project.category)}</span></div>
-      <h3>${escape(project.name)}</h3>
-    </div>
-    <div class="card-body">
-      <p class="card-description">${escape(project.summary)}</p>
-      ${shot.card ? screenshot(shot, { card: true }) : ''}
-    </div>
-    ${projectLinks(project, true)}
-  </article>`;
+  const meta = [project.category, ...project.stack.slice(0, 3)].map(escape).join(' · ');
+  return `<li class="project-row">
+    <article>
+      <div class="row-main">
+        <h3><a href="${projectPath(project)}" aria-label="Details · ${escape(project.name)}">${escape(project.name)}</a></h3>
+        <p class="row-summary">${escape(project.summary)}</p>
+        <p class="row-meta">${meta}</p>
+      </div>
+      ${projectLinks(project, true)}
+      ${shot.card ? `<div class="row-preview" aria-hidden="true">${screenshot(shot, { card: true })}</div>` : ''}
+    </article>
+  </li>`;
 }
 
 function section(group, { id, name, aliases }) {
+  const items = projects.filter((project) => project.group === group);
   return `<section class="project-section shell" id="${id}" aria-labelledby="${id}-heading" tabindex="-1">
     ${aliases.map((alias) => `<span id="${alias}" class="legacy-anchor" aria-hidden="true"></span>`).join('')}
-    <div class="section-heading"><h2 id="${id}-heading">${escape(name)}</h2></div>
-    <div class="project-grid grid-${group}">
-      ${projects
-        .filter((project) => project.group === group)
-        .map(card)
-        .join('')}
-    </div>
+    <h2 id="${id}-heading" class="section-title">${escape(name)} <span class="count">${items.length}</span></h2>
+    <ul class="project-list" role="list">${items.map(card).join('')}</ul>
   </section>`;
 }
 
 const home = documentPage(
   '/',
-  `A-Z Portfolio · Independent Technology Development`,
+  `Portfolio · Products, client concepts and open source`,
   intro,
   `
   <main id="main" tabindex="-1">
     <div class="shell hero">
-      <h1>A-Z <span>Projects</span></h1>
+      <h1>Portfolio</h1>
       <p class="lead">${intro}</p>
     </div>
     ${Object.entries(groups)
       .map(([group, settings]) => section(group, settings))
       .join('')}
     <section class="shell about" id="about" aria-labelledby="about-heading" tabindex="-1">
-      <h2 id="about-heading">About A-Z</h2>
-      <div><p>A-Z is an independent technology initiative building business platforms, digital product concepts and open-source tools. This portfolio brings together public demos, project notes and source repositories.</p>
-      ${anchor('A-Z on GitHub', github, 'primary-link', external)}</div>
+      <h2 id="about-heading">About</h2>
+      <div><p>Independent development of business platforms, product concepts and open-source tools. Public demos run in the browser with fictional data; source code is published where a project is open source.</p>
+      ${anchor('All repositories on GitHub', github, 'primary-link', external)}</div>
     </section>
   </main>`,
   `<script>
@@ -270,7 +265,7 @@ for (const route of ['ecosystem', 'hardware', 'watch', 'device-lab', 'privacy'])
 function redirectPage(target) {
   const portfolioHome = target === '/';
   const care = target.startsWith(careDemo);
-  const label = care ? 'A-Z Care' : portfolioHome ? title : 'A-Z Platform';
+  const label = care ? 'Care' : portfolioHome ? title : 'Platform';
   return `<!doctype html>
 <html lang="en">
 <head>
