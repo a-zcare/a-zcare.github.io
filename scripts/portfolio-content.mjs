@@ -94,46 +94,6 @@ export const projects = [
     ],
   },
   {
-    id: 'azella',
-    slug: 'azella',
-    name: 'Azella',
-    summary: 'A Telegram and Discord assistant for personal catalogs and optional AI.',
-    group: 'products',
-    category: 'Messaging assistant',
-    description: 'A Telegram and Discord assistant for personal catalogs and optional AI.',
-    overview:
-      'Azella helps save, organize and find books, films, recipes, places and other personal entries. Discord has a standalone assistant mode and can connect to Studio for shared catalog workflows.',
-    status: 'Published source',
-    development:
-      'Telegram and Discord ship as separate packages with a shared Core. Studio is optional. A separate, optional Mute Sync service can be enabled for Discord.',
-    color: 'blue',
-    logo: { file: 'azella-mark.webp' },
-    screenshots: [
-      {
-        file: 'cover-azella.webp',
-        small: 'cover-azella-800.webp',
-        width: 1600,
-        height: 1000,
-        alt: 'Azella Studio home with a fictional catalog',
-        caption: 'Studio with demo data',
-      },
-    ],
-    github: repo('azella'),
-    links: [{ name: 'Releases', url: repo('azella') + '/releases' }],
-    stack: ['Python', 'SQLite', 'PostgreSQL for Studio', 'Docker Compose'],
-    features: [
-      ['Telegram catalogs', 'Save and find films, books, recipes, places and other entries.'],
-      [
-        'Discord assistant',
-        'Use standalone commands and optional AI, or connect Studio and Core for catalog features.',
-      ],
-      [
-        'Shared Core and Studio',
-        'Core shares providers and catalog metadata. Studio supports configured linked accounts and queued delivery.',
-      ],
-    ],
-  },
-  {
     id: 'taxsolutions',
     slug: 'taxsolutions',
     name: 'TaxSolutions',
@@ -284,6 +244,46 @@ export const projects = [
       ['Visual bookmarks', 'Organize links into groups and profiles.'],
       ['Notes and search', 'Find tiles, Chrome bookmarks and notes from the workspace.'],
       ['Calendar', 'View local events and optionally connect Google Calendar.'],
+    ],
+  },
+  {
+    id: 'azella',
+    slug: 'azella',
+    name: 'Azella',
+    summary: 'A Telegram and Discord assistant for personal catalogs and optional AI.',
+    group: 'tools',
+    category: 'Messaging assistant',
+    description: 'A Telegram and Discord assistant for personal catalogs and optional AI.',
+    overview:
+      'Azella helps save, organize and find books, films, recipes, places and other personal entries. Discord has a standalone assistant mode and can connect to Studio for shared catalog workflows.',
+    status: 'Published source',
+    development:
+      'Telegram and Discord ship as separate packages with a shared Core. Studio is optional. A separate, optional Mute Sync service can be enabled for Discord.',
+    color: 'blue',
+    logo: { file: 'azella-mark.webp' },
+    screenshots: [
+      {
+        file: 'cover-azella.webp',
+        small: 'cover-azella-800.webp',
+        width: 1600,
+        height: 1000,
+        alt: 'Azella Studio home with a fictional catalog',
+        caption: 'Studio with demo data',
+      },
+    ],
+    github: repo('azella'),
+    links: [{ name: 'Releases', url: repo('azella') + '/releases' }],
+    stack: ['Python', 'SQLite', 'PostgreSQL for Studio', 'Docker Compose'],
+    features: [
+      ['Telegram catalogs', 'Save and find films, books, recipes, places and other entries.'],
+      [
+        'Discord assistant',
+        'Use standalone commands and optional AI, or connect Studio and Core for catalog features.',
+      ],
+      [
+        'Shared Core and Studio',
+        'Core shares providers and catalog metadata. Studio supports configured linked accounts and queued delivery.',
+      ],
     ],
   },
 ];
